@@ -5,6 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+User=ubuntu
+Group=ubuntu
 # Adjust the user/path to match the VM (e.g. /home/ubuntu/squad-wrapped/agent)
 WorkingDirectory=/home/ubuntu/squad-wrapped/agent
 ExecStart=/home/ubuntu/squad-wrapped/agent/.venv/bin/python agent.py
