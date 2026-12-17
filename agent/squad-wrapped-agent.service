@@ -1,0 +1,16 @@
+[Unit]
+Description=Squad Wrapped ASI:One agent (uAgents mailbox mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust the user/path to match the VM (e.g. /home/ubuntu/squad-wrapped/agent)
+WorkingDirectory=/home/ubuntu/squad-wrapped/agent
+ExecStart=/home/ubuntu/squad-wrapped/agent/.venv/bin/python agent.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

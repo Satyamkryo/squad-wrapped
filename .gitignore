@@ -12,6 +12,11 @@ coverage/
 .env.secrets.local
 .env.local
 
+# agent runtime files
+agent/.env
+agent/.venv/
+agent/__pycache__/
+
 # misc
 .DS_Store
 *.log
