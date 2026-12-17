@@ -66,6 +66,20 @@ describe("assignAwards", () => {
     expect(assigned.find((a) => a.stats.username === "quiet")?.awardId).toBe("ghost");
   });
 
+  it("always gives Ghost to the fewest contributor, even when awards are sparse", () => {
+    const users = [
+      user("big", { totalContributions: 6740 }),
+      user("mid", { totalContributions: 3836 }),
+      user("low", { totalContributions: 935, totalCommits: 100, commitsSampled: 100, nightCommits: 32 }),
+    ];
+    const assigned = assignAwards(users);
+    expect(assigned).toHaveLength(3);
+    expect(assigned.find((a) => a.stats.username === "low")?.awardId).toBe("ghost");
+    expect(assigned.find((a) => a.stats.username === "big")?.awardId).toBe("mvp");
+    expect(assigned.find((a) => a.stats.username === "mid")?.awardId).not.toBe("ghost");
+    expect(new Set(assigned.map((a) => a.awardId)).size).toBe(3);
+  });
+
   it("never repeats an award for 8 users", () => {
     const users = Array.from({ length: 8 }, (_, i) =>
       user(`u${i}`, {

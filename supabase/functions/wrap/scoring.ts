@@ -123,22 +123,22 @@ export function assignAwards(users: UserStats[]): { stats: UserStats; awardId: A
     pool.splice(pool.indexOf(best), 1);
     assigned.push({ stats: best, awardId: id });
   };
+  // Ghost always goes to the fewest-contributor in the squad, reserved up front.
+  const ghost = pickBest("ghost", users, 1)[0];
+  pool.splice(pool.indexOf(ghost), 1);
   // First pass: only hand out awards somebody actually has a signal for.
   for (const id of order) {
-    if (pool.length <= 1) break;
+    if (pool.length === 0) break;
     const [best] = pickBest(id, pool, 1);
     const m = metricFor(id, best);
     if (m.primary > 0) take(id);
   }
   // Second pass: if signals were sparse and people are still waiting, fill in order.
   for (const id of order) {
-    if (pool.length <= 1) break;
+    if (pool.length === 0) break;
     if (assigned.some((a) => a.awardId === id)) continue;
     take(id);
   }
-  // Everyone left (always exactly one) is a Ghost — fewest contributions in the squad.
-  const ghost = pickBest("ghost", pool, pool.length)[0];
-  pool.splice(pool.indexOf(ghost), 1);
   assigned.push({ stats: ghost, awardId: "ghost" });
   return assigned;
 }
