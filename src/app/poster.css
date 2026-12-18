@@ -912,6 +912,8 @@
   background: repeating-linear-gradient(135deg, var(--tomato) 0 12px, var(--candy) 12px 24px);
   background-size: 34px 34px;
   border-radius: 0;
+  height: 100%;
+  min-width: 100%;
   animation: progress-stripes 0.9s linear infinite;
 }
 @keyframes progress-stripes {
