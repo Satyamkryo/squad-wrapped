@@ -260,9 +260,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-outfit), "Arial Black", sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-family: var(--font-bricolage), "Arial Black", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-size: 15px;
   color: inherit;
   text-decoration: none;
@@ -1195,6 +1195,14 @@ button {
   background: rgba(11, 27, 102, 0.14);
   color: var(--ink);
 }
+.card-sound {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
 
 
 /* ---------- desktop ---------- */
@@ -2034,10 +2042,10 @@ body:has(dialog[open]) {
 }
 .logo {
   font:
-    900 18px/1 var(--font-outfit),
+    800 18px/1 var(--font-bricolage),
     "Arial Black",
     sans-serif;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 .story-intro-content,
 .award-slide {

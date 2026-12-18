@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Shrikhand, Rammetto_One } from "next/font/google";
+import { Outfit, Shrikhand, Rammetto_One, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import "./poster.css";
 
@@ -14,6 +14,14 @@ const shrikhand = Shrikhand({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-shrikhand",
+  display: "swap",
+});
+
+// Logo wordmark font from the Logo board.
+const logo = Bricolage_Grotesque({
+  weight: "800",
+  subsets: ["latin"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -52,7 +60,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${poster.variable} ${shrikhand.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${poster.variable} ${shrikhand.variable} ${logo.variable}`}>
       <body>{children}</body>
     </html>
   );

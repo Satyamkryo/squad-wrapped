@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import PrintPicker from "./PrintPicker";
 import { ranked } from "@/lib/shareLayout";
-import { jingleEnabled, jinglePaused, pauseJingle, playJingle } from "@/lib/jingle";
+import { jingleEnabled, jinglePaused, pauseJingle, playJingle, setJingleEnabled } from "@/lib/jingle";
 import type { SquadPayload } from "@/lib/types";
 
 const STICKERS = ["#E2F21C", "#60DF96", "#FF9ED8", "#FF685E"];
@@ -24,6 +24,7 @@ function splitTitle(name: string): [string, string | null] {
 export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreate?: () => void }) {
   const [toast, setToast] = useState<string | null>(null);
   const [narrating, setNarrating] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => jingleEnabled());
   const narratorRef = useRef<HTMLAudioElement | null>(null);
   const members = useMemo(() => ranked(squad.members), [squad.members]);
   const [line1, line2] = splitTitle(squad.squadName);
@@ -84,6 +85,14 @@ export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreat
     }
   }
 
+  function toggleSound() {
+    setSoundOn((on) => {
+      const next = !on;
+      setJingleEnabled(next);
+      return next;
+    });
+  }
+
   function toggleNarrator() {
     const el = narratorRef.current;
     if (!el) return;
@@ -110,6 +119,31 @@ export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreat
           />
         ))}
       </div>
+
+      {!onCreate && (
+        <button
+          type="button"
+          className="story-sound card-sound"
+          aria-label={soundOn ? "Mute story music" : "Play story music"}
+          aria-pressed={soundOn}
+          onClick={toggleSound}
+        >
+          <svg
+            aria-hidden="true"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+            {soundOn ? <path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /> : <path d="m16 10 5 5m0-5-5 5" />}
+          </svg>
+        </button>
+      )}
 
       {!onCreate && (
         <div className="card-topbar only-desktop-flex">

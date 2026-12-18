@@ -129,8 +129,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-family: var(--font-bricolage), "Arial Black", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-size: 15px;
   height: 40px;
   display: flex;
@@ -505,8 +506,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-family: var(--font-bricolage), "Arial Black", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-size: 15px;
   height: 40px;
   display: flex;
@@ -1007,8 +1009,9 @@
   gap: 8px;
   color: inherit;
   text-decoration: none;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-family: var(--font-bricolage), "Arial Black", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-size: 15px;
   flex-shrink: 0;
 }
