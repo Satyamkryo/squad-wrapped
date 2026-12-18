@@ -60,7 +60,8 @@ button {
   font-weight: 400;
 }
 
-.only-desktop {
+.only-desktop,
+.only-desktop-flex {
   display: none !important;
 }
 
@@ -509,6 +510,26 @@ button {
   font-size: 13px;
   color: var(--ink-2);
   text-align: center;
+}
+.landing-credit {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: center;
+}
+.landing-credit img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex: none;
+}
+.landing-credit a {
+  color: var(--blue);
+  font-weight: 700;
 }
 
 /* ---------- full-screen screens (loading, shared, broken, failed) ---------- */
@@ -1772,6 +1793,67 @@ button {
   font-weight: 700;
   z-index: 50;
   animation: sw-up 0.3s both;
+}
+.card-qr {
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(11, 27, 102, 0.35);
+}
+.card-qr img {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  background: #fff;
+  padding: 4px;
+  flex: none;
+}
+.card-qr span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0.85;
+}
+.card-credit {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+.card-credit a {
+  color: var(--yellow);
+  text-decoration: underline;
+}
+.story-sound {
+  position: absolute;
+  right: 16px;
+  top: 28px;
+  z-index: 31;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.story:not(.intro) .story-sound {
+  background: rgba(11, 27, 102, 0.14);
+  color: var(--ink);
+}
+@media (min-width: 900px) {
+  .story-sound {
+    right: 64px;
+    top: 34px;
+  }
 }
 
 /* ---------- desktop ---------- */

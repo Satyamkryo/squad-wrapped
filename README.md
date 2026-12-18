@@ -69,6 +69,19 @@ One award per person, never repeated. Awards without a positive signal are skipp
 - AI: only computed stats are sent (no bios/commit text), output is validated (JSON, ≤ 20 words, length caps) with deterministic template fallback; React escapes all rendered text.
 - Slugs are random 10-char base32 (non-enumerable).
 
+## Shelled AI power-up
+
+Four features are built with Shelled's no-key MCP servers (no account credits needed):
+
+| Feature | Shelled server | Where |
+| --- | --- | --- |
+| Story jingle (`public/audio/jingle.mp3`, 84 s) | Sheep Music MCP (`sheep.music/mcp`) | plays on the story intro slide, mute button top-right |
+| Narrator voiceover (`public/audio/narrator.mp3`, 15 s) | Voice Studio MCP (`app.shelled.ai/api/voice-studio/mcp`) | "▶ Play narrator" button on the squad card |
+| "Squad Wrapped" poster illustration (`public/img/shelled-hero.png` / `.webp`) | Eye.Art MCP (`eye.art/api/eye-mcp`) | landing-page credit, fallback OG image |
+| Per-squad QR code (`/api/qr?slug=…`) | QR MCP (`qrmcp.tools/mcp`) | "Scan to open on your phone" on the squad card |
+
+`/api/qr` calls the QR MCP at request time (8 s timeout) and caches the SVG at the edge for a week.
+
 ## Local development
 
 ```bash

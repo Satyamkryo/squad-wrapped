@@ -206,8 +206,28 @@ export default function Story({ squad }: { squad: SquadPayload }) {
   const router = useRouter();
   const total = 1 + squad.members.length; // intro + one slide per member
   const [idx, setIdx] = useState(0);
+  const [soundOn, setSoundOn] = useState(true);
   const touchX = useRef<number | null>(null);
+  const jingleRef = useRef<HTMLAudioElement | null>(null);
   const cardUrl = `/s/${squad.slug}/card`;
+
+  // Story jingle (generated with Shelled Sheep Music): plays on the intro slide only.
+  useEffect(() => {
+    const el = jingleRef.current;
+    if (!el) return;
+    if (idx === 0 && soundOn) {
+      el.play().catch(() => {
+        /* autoplay blocked until first tap — retried in onFirstGesture */
+      });
+    } else {
+      el.pause();
+      el.currentTime = 0;
+    }
+  }, [idx, soundOn]);
+
+  function toggleSound() {
+    setSoundOn((on) => !on);
+  }
 
   const next = useCallback(() => {
     setIdx((i) => {
@@ -242,6 +262,12 @@ export default function Story({ squad }: { squad: SquadPayload }) {
       className={`story${isIntro ? " intro" : ""}`}
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
+        const el = jingleRef.current;
+        if (el && idx === 0 && soundOn && el.paused) el.play().catch(() => {});
+      }}
+      onPointerDown={() => {
+        const el = jingleRef.current;
+        if (el && idx === 0 && soundOn && el.paused) el.play().catch(() => {});
       }}
       onTouchEnd={(e) => {
         if (touchX.current == null) return;
@@ -251,6 +277,19 @@ export default function Story({ squad }: { squad: SquadPayload }) {
         else if (dx > 40) prev();
       }}
     >
+      <audio ref={jingleRef} src="/audio/jingle.mp3" preload="auto" loop />
+      <button
+        type="button"
+        className="story-sound"
+        aria-label={soundOn ? "Mute story music" : "Play story music"}
+        aria-pressed={soundOn}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleSound();
+        }}
+      >
+        {soundOn ? "♪" : "✕"}
+      </button>
       <div className="story-segments" role="tablist" aria-label="Story progress">
         {Array.from({ length: total }, (_, i) => {
           const cls = i < idx ? "seg-done" : i === idx ? "seg-now" : "seg-todo";

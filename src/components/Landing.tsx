@@ -212,6 +212,13 @@ export default function Landing() {
                 {usernames.length === 0 ? "Add at least 2 GitHub usernames to get started." : "Add 1 more username to wrap your squad."}
               </p>
             )}
+            <p className="landing-credit">
+              <img src="/img/shelled-hero.webp" alt="" width={28} height={28} />
+              Narrator voice, story jingle, poster art &amp; QR by{" "}
+              <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">
+                Shelled AI
+              </a>
+            </p>
           </div>
         </div>
       </div>

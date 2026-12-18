@@ -44,15 +44,13 @@ function awardFontSize(award: string): number {
 }
 
 function FallbackCard() {
-  const cells = Array.from({ length: 360 }, (_, i) => CELL_LEVELS[Math.floor(seeded(i * 12.9898 + 9.1) * CELL_LEVELS.length)]);
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://squad-wrapped.vercel.app").replace(/\/+$/, "");
   return (
-    <div style={{ width: 1200, height: 630, display: "flex", background: "#2140F2", color: "#FFFFFF", alignItems: "center", justifyContent: "center", fontSize: 84, fontWeight: 800 }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <div style={{ display: "flex", gap: 6, marginBottom: 24 }}>
-          {cells.slice(0, 60).map((c, i) => (
-            <div key={i} style={{ width: 16, height: 16, borderRadius: 4, background: c }} />
-          ))}
-        </div>
+    <div style={{ width: 1200, height: 630, display: "flex", background: "#2140F2", color: "#FFFFFF", alignItems: "center", justifyContent: "center", gap: 56, fontSize: 84, fontWeight: 800 }}>
+      {/* Poster illustration generated with Shelled Eye.Art */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${site}/img/shelled-hero.png`} width={420} height={420} alt="" style={{ borderRadius: 28, objectFit: "cover" }} />
+      <div style={{ display: "flex", flexDirection: "column" }}>
         <div>Squad Wrapped</div>
         <div style={{ fontSize: 28, fontWeight: 600, marginTop: 12, color: "#DDE2FF" }}>Unwrap your dev squad&apos;s 2026 on GitHub</div>
       </div>

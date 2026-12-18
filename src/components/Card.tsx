@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { MemberResult, SquadPayload } from "@/lib/types";
 
 const CONFETTI_PALETTE = ["#FFD23F", "#FF4B2B", "#7FE3B8", "#FFFFFF", "#FFB3A3"];
@@ -28,6 +28,8 @@ function sortByRank(members: MemberResult[]): MemberResult[] {
 export default function Card({ squad }: { squad: SquadPayload }) {
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [narrating, setNarrating] = useState(false);
+  const narratorRef = useRef<HTMLAudioElement | null>(null);
   const members = useMemo(() => sortByRank(squad.members), [squad.members]);
   const [line1, line2] = splitTitle(squad.squadName);
 
@@ -68,6 +70,21 @@ export default function Card({ squad }: { squad: SquadPayload }) {
       flash("Link copied!");
     } catch {
       flash(url);
+    }
+  }
+
+  function toggleNarrator() {
+    const el = narratorRef.current;
+    if (!el) return;
+    if (narrating) {
+      el.pause();
+      el.currentTime = 0;
+      setNarrating(false);
+    } else {
+      el.currentTime = 0;
+      el.play()
+        .then(() => setNarrating(true))
+        .catch(() => setNarrating(false));
     }
   }
 
@@ -162,9 +179,21 @@ export default function Card({ squad }: { squad: SquadPayload }) {
           <button type="button" className="btn-outline sw-up" style={{ animationDelay: "1.65s" }} onClick={() => void download()} disabled={busy}>
             {busy ? "Preparing image…" : "Download card image"}
           </button>
+          <button type="button" className="btn-outline sw-up" style={{ animationDelay: "1.7s" }} onClick={toggleNarrator} aria-pressed={narrating}>
+            {narrating ? "❚❚ Pause narrator" : "▶ Play narrator"}
+          </button>
+          <audio ref={narratorRef} src="/audio/narrator.mp3" preload="none" onEnded={() => setNarrating(false)} />
           <Link href={`/s/${squad.slug}/story`} className="btn-ghost sw-up" style={{ animationDelay: "1.75s" }}>
             Watch the story again
           </Link>
+          <div className="card-qr only-desktop-flex" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/api/qr?slug=${squad.slug}`} alt="" width={84} height={84} loading="lazy" />
+            <span>Scan to open on your phone</span>
+          </div>
+          <p className="card-credit sw-up" style={{ animationDelay: "1.85s" }}>
+            Narrator voice, story jingle, poster art &amp; QR by <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">Shelled AI</a>
+          </p>
         </div>
       </div>
 
