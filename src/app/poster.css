@@ -50,15 +50,15 @@
   z-index: 2;
 }
 .wordmark {
+  gap: 10px;
+  font-size: 24px;
   font-weight: 900;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
-.wordmark .pop-gift {
-  width: 42px;
-  height: 45px;
-  --gift-paper: var(--cobalt);
-  --gift-tape: var(--candy);
-  transform: rotate(-8deg);
+.wordmark .logo-mark {
+  width: 40px;
+  height: 43px;
+  transform: none;
 }
 .stage {
   display: contents;
@@ -83,12 +83,16 @@
 .builder h2,
 .guide h2,
 .screen .screen-title,
-.story-intro-name,
-.award-title,
 .card-title {
-  font-family: var(--font-bricolage), sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.story-intro-name,
+.award-title {
+  font-family: var(--font-poster), "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: normal;
 }
 .pitch h1 {
   font-size: min(6.95vw, 115px);
@@ -288,9 +292,12 @@
     top: 0;
     padding: 16px 5%;
   }
-  .wordmark .pop-gift {
+  .wordmark {
+    font-size: 18px;
+  }
+  .wordmark .logo-mark {
     width: 30px;
-    height: 30px;
+    height: 32px;
   }
   .pitch {
     border: 0;
@@ -367,8 +374,9 @@
     padding: 6px;
     gap: 3px;
   }
-  .wordmark .pop-gift {
+  .wordmark .logo-mark {
     width: 23px;
+    height: 25px;
   }
 }
 
@@ -588,8 +596,9 @@
   border: 0;
   animation: none;
   font:
-    800 clamp(56px, 7vw, 135px) var(--font-bricolage),
+    900 clamp(56px, 7vw, 135px) var(--font-outfit),
     sans-serif;
+  letter-spacing: -0.035em;
   background-image:
     radial-gradient(circle at 100% 0, white 0 24%, transparent 24.5%),
     radial-gradient(circle at 5% 100%, var(--tomato) 0 34%, transparent 34.5%);
@@ -911,6 +920,7 @@
 }
 .wrapping .logo {
   flex-shrink: 0;
+  font-size: 20px;
 }
 @media (max-width: 540px) {
   .wrapping .logo {

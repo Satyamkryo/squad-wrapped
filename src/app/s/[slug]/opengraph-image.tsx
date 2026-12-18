@@ -7,9 +7,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Module-level cache so fonts are fetched once per warm instance.
-let fontCache: Promise<{ name: string; data: ArrayBuffer; weight: 600 | 800 }[]> | null = null;
+let fontCache: Promise<{ name: string; data: ArrayBuffer; weight: 600 | 900 }[]> | null = null;
 
-async function loadFont(family: string, weight: 600 | 800) {
+async function loadFont(family: string, weight: 600 | 900) {
   const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@${weight}&display=swap`;
   // An old Safari User-Agent makes Google Fonts serve TrueType, which Satori can render.
   const css = await fetch(cssUrl, {
@@ -21,12 +21,12 @@ async function loadFont(family: string, weight: 600 | 800) {
   const m = /src:\s*url\(([^)]+)\)/.exec(css);
   if (!m) throw new Error("font url not found");
   const data = await fetch(m[1]).then((r) => r.arrayBuffer());
-  return { name: "Bricolage", data, weight };
+  return { name: "Outfit", data, weight };
 }
 
 async function getFonts() {
   if (!fontCache) {
-    fontCache = Promise.all([loadFont("Bricolage Grotesque", 800), loadFont("Bricolage Grotesque", 600)]).catch(() => []);
+    fontCache = Promise.all([loadFont("Outfit", 900), loadFont("Outfit", 600)]).catch(() => []);
   }
   const fonts = await fontCache;
   return fonts.length ? fonts : undefined;
@@ -46,7 +46,7 @@ function FallbackCard() {
         justifyContent: "center",
         gap: 56,
         fontSize: 84,
-        fontWeight: 800,
+        fontWeight: 900,
       }}
     >
       {/* Poster illustration generated with Shelled Eye.Art */}
@@ -88,8 +88,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         flexDirection: "column",
         background: "#FF9ED8",
         color: "#121212",
-        fontFamily: "Bricolage",
-        fontWeight: 800,
+        fontFamily: "Outfit",
+        fontWeight: 900,
       }}
     >
       <div

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { checkUsername } from "@/lib/api";
-import { Gift, Burst, Zigzag } from "./Graphics";
+import { LogoMark, Burst, Zigzag } from "./Graphics";
 import Parade from "./Parade";
 import Card from "./Card";
 import Story from "./Story";
@@ -81,7 +81,7 @@ export default function Landing() {
     <div className="landing">
       <header className="mast">
         <div className="wordmark">
-          <Gift />
+          <LogoMark className="logo-mark" />
           Squad Wrapped
         </div>
         <nav>

@@ -1,3 +1,37 @@
+// Logo option A "gift + commit grid" from the Logo board.
+export function LogoMark({ size, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      className={className}
+      aria-hidden="true"
+      viewBox="0 0 120 130"
+      style={size ? { display: "block", width: size, height: Math.round((size * 130) / 120) } : { display: "block" }}
+    >
+      <path d="M 60 23.0 C 41.3 23.0, 26 8.55, 38.92 6 C 49.8 4.3, 56.6 13.65, 60 23.0 Z" fill="#FF3B2F" />
+      <path d="M 60 23.0 C 78.7 23.0, 94 8.55, 81.08 6 C 70.2 4.3, 63.4 13.65, 60 23.0 Z" fill="#FF3B2F" />
+      <rect x="8" y="38" width="104" height="86" rx="8" fill="#121212" />
+      <rect x="16" y="46" width="19" height="15" rx="3" fill="#E2F21C" />
+      <rect x="39" y="46" width="19" height="15" rx="3" fill="#23B25A" />
+      <rect x="62" y="46" width="19" height="15" rx="3" fill="#FF9ED8" />
+      <rect x="85" y="46" width="19" height="15" rx="3" fill="#E2F21C" />
+      <rect x="16" y="65" width="19" height="15" rx="3" fill="#FFFFFF" />
+      <rect x="39" y="65" width="19" height="15" rx="3" fill="#23B25A" />
+      <rect x="62" y="65" width="19" height="15" rx="3" fill="#E2F21C" />
+      <rect x="85" y="65" width="19" height="15" rx="3" fill="#FF3B2F" />
+      <rect x="16" y="84" width="19" height="15" rx="3" fill="#23B25A" />
+      <rect x="39" y="84" width="19" height="15" rx="3" fill="#E2F21C" />
+      <rect x="62" y="84" width="19" height="15" rx="3" fill="#FF9ED8" />
+      <rect x="85" y="84" width="19" height="15" rx="3" fill="#FFFFFF" />
+      <rect x="16" y="103" width="19" height="15" rx="3" fill="#E2F21C" />
+      <rect x="39" y="103" width="19" height="15" rx="3" fill="#23B25A" />
+      <rect x="62" y="103" width="19" height="15" rx="3" fill="#E2F21C" />
+      <rect x="85" y="103" width="19" height="15" rx="3" fill="#FF9ED8" />
+      <rect x="53" y="38" width="14" height="86" fill="#FF3B2F" />
+      <circle cx="60" cy="37" r="6" fill="#FF3B2F" stroke="#121212" strokeWidth="3" />
+    </svg>
+  );
+}
+
 export function Gift() {
   return (
     <svg className="pop-gift" viewBox="0 0 120 130" aria-hidden="true">

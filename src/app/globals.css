@@ -260,8 +260,10 @@ button {
   height: 40px;
 }
 .logo {
-  font-family: var(--font-shrikhand), Georgia, serif;
-  font-size: 20px;
+  font-family: var(--font-outfit), "Arial Black", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  font-size: 15px;
   color: inherit;
   text-decoration: none;
   line-height: 1;
@@ -1585,7 +1587,7 @@ button {
     height: 44px;
   }
   .logo {
-    font-size: 26px;
+    font-size: 18px;
   }
   .screen-squad {
     font-size: 16px;
@@ -2415,9 +2417,10 @@ body:has(dialog[open]) {
 }
 .logo {
   font:
-    800 23px/1 var(--font-outfit),
+    900 18px/1 var(--font-outfit),
+    "Arial Black",
     sans-serif;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 .story-intro-content,
 .award-slide {

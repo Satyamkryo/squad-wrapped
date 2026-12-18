@@ -81,7 +81,7 @@ function type(c: Ctx, body: string, heading: string) {
     let size = preferred,
       lines: string[] = [];
     for (; size >= 8; size--) {
-      c.font = weight + " " + size + "px " + (display ? heading : body);
+      c.font = (display ? 900 : weight) + " " + size + "px " + (display ? heading : body);
       lines = [""];
       for (const word of value.split(" ")) {
         const i = lines.length - 1,
@@ -245,12 +245,11 @@ function avatar(url: string): Promise<HTMLImageElement | null> {
 
 export async function renderPrint(squad: SquadPayload, members: MemberResult[], selected: number | null) {
   const body = family("--font-outfit"),
-    heading = family("--font-bricolage");
+    heading = body;
   const chosen = selected === null ? members : [members[selected]];
   const [photos] = await Promise.all([
     Promise.all(chosen.map((m) => avatar(m.avatarUrl))),
-    document.fonts.load("900 48px " + body),
-    document.fonts.load("800 48px " + heading),
+    ...[700, 800, 900].map((w) => document.fonts.load(w + " 48px " + body)),
   ]);
   const canvas = document.createElement("canvas");
   canvas.width = 1080;

@@ -31,8 +31,8 @@
   gap: 8px;
 }
 .print-heading h2 {
-  font: 800 36px/1 var(--font-bricolage);
-  letter-spacing: -0.03em;
+  font: 900 36px/1 var(--font-outfit);
+  letter-spacing: -0.035em;
   margin: 0;
 }
 .print-heading .print-close {

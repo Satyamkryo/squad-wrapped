@@ -15,4 +15,8 @@ describe("share card layout", () => {
   it("reserves a full row for a final unpaired member", () => {
     expect([2, 3, 4, 5, 6, 7, 8].map(posterHeight)).toEqual([1284, 1909, 1909, 2534, 2534, 3159, 3159]);
   });
+  it("matches the OG board height for 2 and 8 members", () => {
+    expect(posterHeight(2)).toBe(1284);
+    expect(posterHeight(8)).toBe(3159);
+  });
 });
