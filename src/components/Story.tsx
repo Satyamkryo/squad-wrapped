@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { jingleEnabled, jinglePaused, pauseJingle, playJingle, setJingleEnabled } from "@/lib/jingle";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Gift, Zigzag, Burst } from "./Graphics";
 import type { MemberResult, SquadPayload } from "@/lib/types";
@@ -185,42 +186,33 @@ function StoryArrow() {
   );
 }
 
-// Keep the generated jingle soft under the story voice and UI sounds.
-const JINGLE_VOLUME = 0.2;
-
 export default function Story({ squad, onFinish }: { squad: SquadPayload; onFinish?: () => void }) {
   const router = useRouter();
   const total = 1 + squad.members.length; // intro + one slide per member
   const [idx, setIdx] = useState(0);
-  const [soundOn, setSoundOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(() => jingleEnabled());
   const touchX = useRef<number | null>(null);
-  const jingleRef = useRef<HTMLAudioElement | null>(null);
   const cardUrl = `/s/${squad.slug}/card`;
 
   // Story jingle (generated with Shelled Sheep Music): loops across every slide
-  // of the story and stops when the story unmounts or the user mutes it.
+  // and keeps going into the share card page.
   useEffect(() => {
-    const el = jingleRef.current;
-    if (!el) return;
-    el.volume = JINGLE_VOLUME;
-    if (soundOn) {
-      el.play().catch(() => {
-        /* autoplay blocked until first tap — retried on the first gesture */
-      });
-    } else {
-      el.pause();
-    }
+    if (soundOn) playJingle();
+    else pauseJingle();
   }, [soundOn]);
 
   useEffect(() => {
-    const el = jingleRef.current;
     return () => {
-      el?.pause();
+      pauseJingle();
     };
   }, []);
 
   function toggleSound() {
-    setSoundOn((on) => !on);
+    setSoundOn((on) => {
+      const next = !on;
+      setJingleEnabled(next);
+      return next;
+    });
   }
 
   const next = useCallback(() => {
@@ -253,14 +245,10 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
       className={`story${isIntro ? " intro" : ""}`}
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
-        const el = jingleRef.current;
-        if (el) el.volume = JINGLE_VOLUME;
-        if (el && soundOn && el.paused) el.play().catch(() => {});
+        if (soundOn && jinglePaused()) playJingle();
       }}
       onPointerDown={() => {
-        const el = jingleRef.current;
-        if (el) el.volume = JINGLE_VOLUME;
-        if (el && soundOn && el.paused) el.play().catch(() => {});
+        if (soundOn && jinglePaused()) playJingle();
       }}
       onTouchEnd={(e) => {
         if (touchX.current == null) return;
@@ -270,7 +258,6 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
         else if (dx > 40) prev();
       }}
     >
-      <audio ref={jingleRef} src="/audio/jingle.mp3" preload="auto" loop />
       <button
         type="button"
         className="story-sound"

@@ -2,9 +2,10 @@
 
 import { LogoMark, PrintBand } from "./Graphics";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PrintPicker from "./PrintPicker";
 import { ranked } from "@/lib/shareLayout";
+import { jingleEnabled, jinglePaused, pauseJingle, playJingle } from "@/lib/jingle";
 import type { SquadPayload } from "@/lib/types";
 
 const STICKERS = ["#E2F21C", "#60DF96", "#FF9ED8", "#FF685E"];
@@ -26,6 +27,22 @@ export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreat
   const narratorRef = useRef<HTMLAudioElement | null>(null);
   const members = useMemo(() => ranked(squad.members), [squad.members]);
   const [line1, line2] = splitTitle(squad.squadName);
+
+  // Keep the story jingle playing on the share card page; stop it when leaving the page.
+  useEffect(() => {
+    if (onCreate) return;
+    if (jingleEnabled()) playJingle();
+    const retry = () => {
+      if (jingleEnabled() && jinglePaused()) playJingle();
+    };
+    window.addEventListener("pointerdown", retry);
+    window.addEventListener("touchstart", retry);
+    return () => {
+      window.removeEventListener("pointerdown", retry);
+      window.removeEventListener("touchstart", retry);
+      pauseJingle();
+    };
+  }, [onCreate]);
 
   const confetti = useMemo(
     () =>
