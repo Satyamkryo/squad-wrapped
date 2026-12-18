@@ -245,7 +245,7 @@ export function CouldntWrap({
           </div>
           <span className="bh-z oops-zz1">z</span>
           <span className="bh-z oops-zz2">z</span>
-          <svg className="bh-tw oops-star" viewBox="0 0 40 40">
+          <svg className="oops-star" viewBox="0 0 40 40">
             <path d={TWINKLE_PATH} fill="#121212" />
           </svg>
         </div>

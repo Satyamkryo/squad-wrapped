@@ -417,14 +417,14 @@
     background: #e2f21c;
   }
   .shared-deco-zig {
-    left: 83.4%;
+    right: 0;
     top: 0;
     width: 240px;
     height: 34px;
     background: #121212;
   }
   .shared-deco-half {
-    left: 40.97%;
+    left: calc(50% - 130px);
     bottom: 80px;
     width: 210px;
     height: 101.5px;
@@ -432,7 +432,7 @@
     background: #23b25a;
   }
   .shared-deco-tilt {
-    left: 74.93%;
+    right: 270px;
     top: 100px;
     width: 91px;
     height: 90px;
@@ -885,14 +885,14 @@
     background: #23b25a;
   }
   .lost-deco-red {
-    left: 36.667%;
+    left: calc(50% - 192px);
     top: 724px;
     width: 240px;
     height: 220px;
     background: #ff3b2f;
   }
   .lost-deco-corner {
-    left: 91.667%;
+    right: 0;
     top: -17px;
     width: 120px;
     height: 120px;
@@ -1410,7 +1410,7 @@
     height: 110px;
   }
   .oops-deco-sq2 {
-    left: 83.47%;
+    right: 38px;
     top: -60px;
     width: 200px;
     height: 240px;
@@ -1418,7 +1418,7 @@
   }
   .oops-deco-half {
     left: -72px;
-    bottom: 80px;
+    bottom: 0;
     width: 220px;
     height: 110px;
     border-radius: 999px 999px 0 0;
@@ -1426,7 +1426,7 @@
   }
   .oops-deco-burst2 {
     left: -22px;
-    top: 645px;
+    top: 725px;
     width: 120px;
     height: 120px;
   }
