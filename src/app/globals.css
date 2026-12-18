@@ -5,12 +5,9 @@
   --mint: #7fe3b8;
   --ink: #0b1b66;
   --ink-2: #3a4580;
-  --lav: #eef1ff;
   --lav-2: #c9cff2;
   --lav-3: #dde2ff;
-  --peach: #ffb3a3;
   --err: #c42a12;
-  --err-border: #e0331a;
 }
 
 * {
@@ -39,8 +36,8 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 2px;
+  outline: 3px solid #3a36f2;
+  outline-offset: 3px;
 }
 
 .sr-only {
