@@ -76,12 +76,15 @@ function type(c: Ctx, body: string, heading: string) {
     color = ink,
     limit = 1,
     display = false,
+    track = 0,
   ) => {
     const value = text.trim().replace(/\s+/g, " ");
+    const tracking = track || (display ? -0.02 : 0);
     let size = preferred,
       lines: string[] = [];
     for (; size >= 8; size--) {
-      c.font = (display ? 900 : weight) + " " + size + "px " + (display ? heading : body);
+      c.letterSpacing = tracking ? (size * tracking).toFixed(2) + "px" : "0px";
+      c.font = (display ? 800 : weight) + " " + size + "px " + (display ? heading : body);
       lines = [""];
       for (const word of value.split(" ")) {
         const i = lines.length - 1,
@@ -113,24 +116,25 @@ function individual(c: Ctx, write: TextWriter, squad: SquadPayload, m: MemberRes
   burst(c, 1021, 1022, 27, white, 4);
   burst(c, 490, 550, 21, ink, 4);
   burst(c, 975, 200, 45, ink, 10);
-  write("Squad Wrapped", 72, 86, 520, 40, 32, 800, ink, 1, true);
-  write(squad.squadName + " · " + squad.year, 72, 128, 705, 36, 26, 700);
+  write("Squad Wrapped", 72, 86, 520, 40, 26, 800, ink, 1, true);
+  write(squad.squadName + " · " + squad.year, 72, 128, 705, 36, 24, 700);
   turn(c, 920, 92, 3, () => {
     rect(c, -84, -32, 168, 64, ink);
-    write("No. " + number, -59, 0, 127, 44, 34, 800, paper, 1, true);
+    write("No. " + number, -59, 0, 127, 44, 24, 800, paper, 1, true);
   });
   const title = m.award.toUpperCase();
-  const two = title.includes(" ") && title.length > 8;
-  write(title, 66, two ? 294 : 271, 838, two ? 266 : 222, two ? 133 : 220, 900, ink, two ? 2 : 1);
+  const two = title.includes(" ");
+  const preferred = two ? 140 : title.length > 12 ? 106 : 230;
+  write(title, 66, two ? 294 : 271, 838, two ? 266 : 222, preferred, 800, ink, two ? 2 : 1, true);
   c.lineWidth = 16;
-  c.strokeStyle = paper === "#23B25A" || paper === red ? white : ink;
+  c.strokeStyle = ["#23B25A", red, "#FF8A00", "#A98BFF"].includes(paper) ? white : ink;
   c.beginPath();
   c.moveTo(86, 518);
   c.bezierCurveTo(162, 390, 232, 650, 320, 518);
   c.stroke();
   const stat = m.stat.display || m.stat.value.toLocaleString("en-US") + m.stat.suffix;
-  write(stat, 62, 715, 465, 280, 262, 900);
-  write(m.stat.label, 73, 910, 441, 130, 34, 700, ink, 3);
+  write(stat, 62, 715, 465, 280, 262, 900, ink, 1, false, -0.05);
+  write(m.stat.label, 72, 920, 470, 130, 30, 700, ink, 3);
 
   turn(c, 771, 721, -5, () => rect(c, -220, -255, 440, 510, white, 5));
   turn(c, 794, 716, 5, () => {
@@ -147,19 +151,19 @@ function individual(c: Ctx, write: TextWriter, squad: SquadPayload, m: MemberRes
       disc(c, -112, 91, 140, dot);
       disc(c, 182, -223, 125, white);
       c.textAlign = "center";
-      write(m.username[0].toUpperCase(), 0, -40, 306, 256, 224, 900);
+      write(m.username[0].toUpperCase(), 0, -40, 306, 256, 180, 800, ink, 1, true);
       c.textAlign = "left";
     }
     c.restore();
-    write("@" + m.username, -180, 195, 360, 78, 39, 700);
+    write("@" + m.username, -174, 178, 370, 76, 36, 600);
   });
   turn(c, 981, 412, 13, () => gift(c, paper));
   rect(c, 72, 1080, 200, 198, ink);
-  write("Rank", 92, 1116, 155, 30, 24, 800, paper, 1, true);
-  write(number, 87, 1203, 165, 122, 116, 900, white);
+  write("Rank", 90, 1112, 160, 30, 16, 800, lime, 1, true);
+  write(number, 87, 1203, 165, 122, 116, 900, white, 1, false, -0.05);
   rect(c, 300, 1080, 708, 198, white, 5, 11);
-  write("“" + m.line + "”", 328, 1155, 651, 111, 31, 700, ink, 3);
-  write("@" + m.username + " unwrapped", 328, 1240, 648, 30, 23, 800, ink, 1, true);
+  write("“" + m.line + "”", 328, 1155, 651, 111, 30, 700, ink, 3);
+  write("@" + m.username + " unwrapped", 328, 1240, 648, 30, 18, 800, ink, 1, true);
   rect(c, 0, 1306, 1080, 44, ink);
   c.strokeStyle = paper;
   c.lineWidth = 5;
@@ -233,29 +237,29 @@ function cover(c: Ctx, write: TextWriter, squad: SquadPayload) {
   rect(c, 0, 400, 1080, 5, ink);
   turn(c, 213, 56, -2, () => {
     rect(c, -164, -22, 328, 44, ink);
-    write("Squad Wrapped · " + squad.year, -146, 0, 292, 36, 25, 800, lime, 1, true);
+    write("Squad Wrapped · " + squad.year, -146, 0, 292, 36, 17, 800, lime, 1, true);
   });
   c.save();
   c.shadowColor = ink;
   c.shadowOffsetX = 6;
   c.shadowOffsetY = 6;
-  write(squad.squadName.toUpperCase(), 48, 185, 565, 171, 96, 900, white, 2);
+  write(squad.squadName.toUpperCase(), 48, 185, 565, 171, 96, 800, white, 2, true);
   c.restore();
-  write(n + " friends. One year of commits.", 49, 290, 560, 40, 29, 800, white);
+  write(n + " friends. One year of commits.", 49, 290, 560, 40, 24, 800, white);
   turn(c, 882, 100, 3, () => {
     rect(c, -150, -64, 300, 128, lime, 4, 8);
-    write(squad.totalContributions.toLocaleString("en-US"), -130, -16, 260, 74, 76, 900);
-    write("contributions in " + squad.year, -128, 40, 260, 30, 23, 800, ink, 1, true);
+    write(squad.totalContributions.toLocaleString("en-US"), -130, -16, 260, 74, 76, 900, ink, 1, false, -0.05);
+    write("contributions in " + squad.year, -128, 40, 260, 30, 14, 800, ink, 1, true);
   });
   // crew
-  write("The crew", 48, 473, 508, 58, 46, 800, white, 1, true);
+  write("The crew", 48, 473, 508, 58, 26, 800, white, 1, true);
   rect(c, 852, 448, 180, 49, ink);
-  write(n + " members", 871, 472, 151, 36, 25, 800, lime, 1, true);
+  write(n + " members", 871, 472, 151, 36, 18, 800, lime, 1, true);
   // footer
   const bottom = c.canvas.height - 110;
   rect(c, 0, bottom, 1080, 110, blue);
-  write("Squad Wrapped", 48, bottom + 55, 460, 52, 30, 800, white, 1, true);
-  write("Wrap your own squad", 738, bottom + 55, 294, 42, 30, 800, white);
+  write("Squad Wrapped", 48, bottom + 55, 460, 52, 24, 800, white, 1, true);
+  write("Wrap your own squad", 738, bottom + 55, 294, 42, 24, 800, white);
 }
 
 function avatar(url: string): Promise<HTMLImageElement | null> {
@@ -279,11 +283,12 @@ function avatar(url: string): Promise<HTMLImageElement | null> {
 
 export async function renderPrint(squad: SquadPayload, members: MemberResult[], selected: number | null) {
   const body = family("--font-outfit"),
-    heading = body;
+    heading = family("--font-bricolage");
   const chosen = selected === null ? members : [members[selected]];
   const [photos] = await Promise.all([
     Promise.all(chosen.map((m) => avatar(m.avatarUrl))),
     ...[700, 800, 900].map((w) => document.fonts.load(w + " 48px " + body)),
+    document.fonts.load("800 48px " + heading),
   ]);
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
