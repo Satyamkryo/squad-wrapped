@@ -136,47 +136,42 @@
 .poster-art::before {
   background: var(--cobalt);
   border-radius: 50%;
-  width: 45%;
+  width: 40.54%;
   aspect-ratio: 1;
-  right: -13%;
-  top: 0;
-  transform: translateY(-54%);
+  left: 67.57%;
+  top: -17.78%;
 }
 .poster-art::after {
   background: var(--candy);
-  bottom: 0;
-  right: 0;
-  width: 32%;
-  height: 14%;
-  border-radius: 100% 0 0;
+  border-radius: 50%;
+  width: 45.95%;
+  aspect-ratio: 1;
+  left: 70.27%;
+  top: 77.78%;
 }
 .poster-art .burst {
   position: absolute;
-  right: 7%;
-  top: 5%;
-  width: min(14%, 110px);
+  left: 81.08%;
+  top: 3.33%;
+  width: 12.16%;
 }
 .poster-art i {
-  bottom: 0;
+  top: 93.33%;
   left: 0;
-  height: 9%;
-  width: 29%;
+  height: 6.67%;
+  width: 29.73%;
   background: var(--tomato);
 }
 .poster-art i::after {
-  width: 65%;
-  aspect-ratio: 2;
+  width: 50%;
+  aspect-ratio: 1;
   background: var(--grass);
-  border-radius: 100px 100px 0 0;
-  left: 100%;
-  bottom: 0;
+  border-radius: 50%;
+  left: 95.45%;
+  top: -33.33%;
 }
 .poster-art .zigzag {
-  position: absolute;
-  bottom: 7%;
-  left: 0;
-  width: 37%;
-  z-index: 1;
+  display: none;
 }
 .builder {
   grid-area: 2/2;
@@ -323,27 +318,31 @@
     width: min(71%, 275px);
     margin: auto;
   }
-  .poster-art::before {
-    width: 29%;
-    top: 35%;
-    right: -21%;
-    transform: none;
+.poster-art::before {
+    width: 50.67%;
+    left: 72%;
+    top: -30.9%;
   }
   .poster-art .burst {
-    right: 6%;
-    top: 22%;
-    width: 10%;
+    left: 84.8%;
+    top: 32.58%;
+    width: 10.67%;
   }
   .poster-art .zigzag {
-    width: 26%;
-    bottom: 6%;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 92.7%;
+    width: 32%;
+    height: 22px;
   }
   .poster-art i {
-    width: 19%;
-    height: 7%;
+    display: none;
   }
   .poster-art::after {
-    width: 23%;
+    width: 34.67%;
+    left: 80%;
+    top: 81.46%;
   }
   .builder {
     width: min(89%, 490px);

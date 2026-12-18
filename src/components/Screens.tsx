@@ -30,6 +30,10 @@ export function SharedLink({ squad }: { squad: SquadPayload }) {
       <svg className="shared-deco shared-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
         <polygon points={BURST_POINTS} fill="#FFFFFF" />
       </svg>
+      <span className="shared-deco shared-deco-half bh-grow" style={{ animationDelay: ".3s" }} aria-hidden="true" />
+      <span className="shared-deco shared-deco-tilt" aria-hidden="true">
+        <span className="bh-grow" style={{ animationDelay: ".4s" }} />
+      </span>
       <div className="shared-body">
         <div className="shared-art" aria-hidden="true">
           <span className="bh-grow shared-sq-pink" style={{ animationDelay: ".05s" }} />
@@ -101,6 +105,7 @@ export function BrokenLink() {
         Squad Wrapped
       </span>
       <span className="lost-deco lost-deco-pink" aria-hidden="true" />
+      <span className="lost-deco lost-deco-corner bh-grow" style={{ animationDelay: ".2s" }} aria-hidden="true" />
       <span className="lost-deco lost-deco-red" aria-hidden="true" />
       <svg className="lost-deco lost-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
         <polygon points={LOST_BURST_POINTS} fill="#E2F21C" />
@@ -200,6 +205,11 @@ export function CouldntWrap({
       <svg className="oops-deco oops-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
         <polygon points={OOPS_BURST_POINTS} fill="#FFFFFF" />
       </svg>
+      <span className="oops-deco oops-deco-sq2" aria-hidden="true" />
+      <span className="oops-deco oops-deco-half bh-grow" style={{ animationDelay: ".15s" }} aria-hidden="true" />
+      <svg className="oops-deco oops-deco-burst2 bh-spin" aria-hidden="true" viewBox="0 0 100 100">
+        <polygon points={OOPS_BURST_POINTS} fill="#FFFFFF" />
+      </svg>
       <div className="oops-body">
         <div className="oops-art" aria-hidden="true">
           <span className="oops-sq" />
@@ -253,7 +263,7 @@ export function CouldntWrap({
                     {u[0]?.toUpperCase()}
                   </span>
                   <span className="oops-name">@{u}</span>
-                  <span className="oops-pill">{isStuck ? "Stuck here" : "Waiting"}</span>
+                  <span className="oops-pill">{isStuck ? "Stuck here" : "Done"}</span>
                 </div>
               );
             })}

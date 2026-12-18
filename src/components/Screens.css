@@ -362,7 +362,9 @@
     width: 525px;
     margin: 0;
   }
-  .shared-zig {
+  .shared-zig,
+  .shared-half,
+  .shared-tilt {
     display: none;
   }
   .shared-title {
@@ -414,11 +416,32 @@
     background: #e2f21c;
   }
   .shared-deco-zig {
-    right: 60px;
-    top: 70px;
+    left: 83.4%;
+    top: 0;
     width: 240px;
     height: 34px;
     background: #121212;
+  }
+  .shared-deco-half {
+    left: 40.97%;
+    bottom: 80px;
+    width: 210px;
+    height: 101.5px;
+    border-radius: 999px 999px 0 0;
+    background: #23b25a;
+  }
+  .shared-deco-tilt {
+    left: 74.93%;
+    top: 100px;
+    width: 91px;
+    height: 90px;
+    transform: rotate(15deg);
+  }
+  .shared-deco-tilt > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ff3b2f;
   }
   .shared-deco-burst {
     right: 130px;
@@ -732,38 +755,91 @@
   .lost-art {
     width: 560px;
   }
-  .lost-zig {
+  .lost-zig,
+  .lost-corner {
     display: none;
+  }
+  .lost-sq-pink {
+    left: 21.786%;
+    top: 20.741%;
+    width: 53.571%;
+    height: 59.259%;
+    background: #ff3b2f;
+  }
+  .lost-sq-blue {
+    left: 19.643%;
+    top: 18.519%;
+    width: 53.571%;
+    height: 59.259%;
+  }
+  .lost-gift {
+    left: 21.429%;
+    top: 22.222%;
+    width: 45.536%;
+    height: 56.852%;
+  }
+  .lost-gift-top {
+    transform: translate(-28%, -26.58%) rotate(-22deg);
+  }
+  .lost-ear {
+    width: 29.8%;
+    height: 24.76%;
+  }
+  .lost-ear-l {
+    left: 20.2%;
+  }
+  .lost-lid {
+    top: 24.1%;
+    height: 16.61%;
+  }
+  .lost-lid-rib {
+    left: 42.82%;
+    width: 14.36%;
+  }
+  .lost-gift-box {
+    left: 0;
+    top: 38.44%;
+    height: 57.98%;
+  }
+  .lost-band {
+    height: 32.47%;
+  }
+  .lost-eyes {
+    top: 9.55%;
+  }
+  .lost-box-rib {
+    left: 41.96%;
+    width: 16.08%;
   }
   .lost-burst-in {
     display: block;
-    left: 38.8%;
+    left: 38.82%;
     top: 46.25%;
-    width: 43.1%;
+    width: 43.14%;
     aspect-ratio: 1;
   }
   .lost-bit {
     width: 5.46%;
   }
   .lost-bit-1 {
-    left: 66.07%;
-    top: 88.52%;
+    left: 49.107%;
+    top: 85.926%;
   }
   .lost-bit-2 {
-    left: 73.93%;
-    top: 93.7%;
+    left: 55.179%;
+    top: 94.815%;
   }
   .lost-bit-3 {
-    left: 81.79%;
-    top: 87.78%;
+    left: 59.643%;
+    top: 85.185%;
   }
   .lost-bit-4 {
-    left: 89.29%;
-    top: 92.96%;
+    left: 68.929%;
+    top: 85.185%;
   }
   .lost-bit-5 {
-    left: 94.46%;
-    top: 85.56%;
+    left: 65.536%;
+    top: 92.963%;
   }
   .lost-copy {
     display: flex;
@@ -777,6 +853,8 @@
     font-size: 50px;
     line-height: 1.08;
     text-align: left;
+    transform: rotate(-4deg);
+    transform-origin: left center;
   }
   .lost-sub {
     margin: 0;
@@ -802,14 +880,22 @@
     width: 280px;
     height: 280px;
     border-radius: 50%;
-    background: #ff9ed8;
+    background: #23b25a;
   }
   .lost-deco-red {
-    right: 0;
-    top: 0;
+    left: 36.667%;
+    top: 724px;
     width: 240px;
     height: 220px;
     background: #ff3b2f;
+  }
+  .lost-deco-corner {
+    left: 91.667%;
+    top: -17px;
+    width: 120px;
+    height: 120px;
+    border-radius: 0 0 0 100%;
+    background: #ff9ed8;
   }
   .lost-deco-burst {
     right: 70px;
@@ -907,6 +993,8 @@
   gap: 20px;
 }
 .oops-head {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1234,6 +1322,11 @@
   .oops-art {
     width: 520px;
   }
+  .oops-sq,
+  .oops-burst,
+  .oops-half {
+    display: none;
+  }
   .oops-zig-m {
     display: none;
   }
@@ -1312,6 +1405,27 @@
     top: 120px;
     width: 110px;
     height: 110px;
+  }
+  .oops-deco-sq2 {
+    left: 83.47%;
+    top: -60px;
+    width: 200px;
+    height: 240px;
+    background: #e2f21c;
+  }
+  .oops-deco-half {
+    left: -72px;
+    bottom: 80px;
+    width: 220px;
+    height: 110px;
+    border-radius: 999px 999px 0 0;
+    background: #23b25a;
+  }
+  .oops-deco-burst2 {
+    left: -22px;
+    top: 645px;
+    width: 120px;
+    height: 120px;
   }
 }
 
