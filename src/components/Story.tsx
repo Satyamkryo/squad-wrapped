@@ -211,19 +211,26 @@ export default function Story({ squad }: { squad: SquadPayload }) {
   const jingleRef = useRef<HTMLAudioElement | null>(null);
   const cardUrl = `/s/${squad.slug}/card`;
 
-  // Story jingle (generated with Shelled Sheep Music): plays on the intro slide only.
+  // Story jingle (generated with Shelled Sheep Music): loops across every slide
+  // of the story and stops when the story unmounts or the user mutes it.
   useEffect(() => {
     const el = jingleRef.current;
     if (!el) return;
-    if (idx === 0 && soundOn) {
+    if (soundOn) {
       el.play().catch(() => {
-        /* autoplay blocked until first tap — retried in onFirstGesture */
+        /* autoplay blocked until first tap — retried on the first gesture */
       });
     } else {
       el.pause();
-      el.currentTime = 0;
     }
-  }, [idx, soundOn]);
+  }, [soundOn]);
+
+  useEffect(() => {
+    const el = jingleRef.current;
+    return () => {
+      el?.pause();
+    };
+  }, []);
 
   function toggleSound() {
     setSoundOn((on) => !on);
@@ -263,11 +270,11 @@ export default function Story({ squad }: { squad: SquadPayload }) {
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
         const el = jingleRef.current;
-        if (el && idx === 0 && soundOn && el.paused) el.play().catch(() => {});
+        if (el && soundOn && el.paused) el.play().catch(() => {});
       }}
       onPointerDown={() => {
         const el = jingleRef.current;
-        if (el && idx === 0 && soundOn && el.paused) el.play().catch(() => {});
+        if (el && soundOn && el.paused) el.play().catch(() => {});
       }}
       onTouchEnd={(e) => {
         if (touchX.current == null) return;
