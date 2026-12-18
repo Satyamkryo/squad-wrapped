@@ -34,7 +34,9 @@ export function SharedLink({ squad }: { squad: SquadPayload }) {
             <polygon points={BURST_POINTS} fill="#FFFFFF" />
           </svg>
           <span className="bh-grow shared-half" style={{ animationDelay: ".3s" }} />
-          <span className="bh-grow shared-tilt" style={{ animationDelay: ".4s" }} />
+          <span className="shared-tilt">
+            <span className="bh-grow" style={{ animationDelay: ".4s" }} />
+          </span>
           <div className="shared-zig">
             <svg viewBox="0 0 116 22">
               <polyline

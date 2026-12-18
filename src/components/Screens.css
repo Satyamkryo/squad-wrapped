@@ -109,6 +109,9 @@
 }
 
 /* 5 · Shared link */
+.shared-screen :focus-visible {
+  outline-color: #ffffff;
+}
 .shared-screen {
   position: relative;
   overflow: hidden;
@@ -184,8 +187,13 @@
   top: 73.79%;
   width: 17.33%;
   aspect-ratio: 1;
-  background: #ff3b2f;
   transform: rotate(15deg);
+}
+.shared-tilt > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ff3b2f;
 }
 .shared-zig {
   left: 58.67%;
@@ -282,6 +290,7 @@
 }
 .shared-title {
   margin: 0;
+  overflow-wrap: anywhere;
   font-weight: 800;
   letter-spacing: -0.035em;
   font-size: 26px;
@@ -899,6 +908,8 @@
   height: 40px;
 }
 .oops-logo {
+  color: inherit;
+  text-decoration: none;
   font-weight: 900;
   letter-spacing: -0.035em;
   font-size: 15px;
@@ -1106,7 +1117,6 @@
   align-items: center;
   gap: 12px;
   min-height: 46px;
-  padding-block: 6px;
   box-sizing: border-box;
   padding: 0 10px 0 8px;
   border: 2px solid #121212;
