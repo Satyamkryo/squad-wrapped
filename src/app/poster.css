@@ -777,7 +777,39 @@
 .card-actions .btn-yellow {
   background: var(--lime);
   color: #121212;
-  font-weight: 850;
+  font-weight: 800;
+  border: 2px solid #121212;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #121212;
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+.card-actions .btn-yellow:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 transparent;
+}
+.card-actions .btn-outline {
+  background: #ffffff;
+  color: #121212;
+  border: 2px solid #121212;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #121212;
+  font-weight: 700;
+  font-size: 16px;
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+.card-actions .btn-outline:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-actions .btn-yellow,
+  .card-actions .btn-outline {
+    transition: none;
+  }
 }
 .card-layout {
   padding-block: 30px;
