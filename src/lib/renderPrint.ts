@@ -169,23 +169,69 @@ function individual(c: Ctx, write: TextWriter, squad: SquadPayload, m: MemberRes
   c.restore();
 }
 
+function star(c: Ctx, x: number, y: number, size: number, color: string) {
+  const k = size / 2;
+  c.save();
+  c.translate(x, y);
+  c.beginPath();
+  c.moveTo(0, -k);
+  c.bezierCurveTo(k * 0.05, -k * 0.35, k * 0.35, -k * 0.05, k, 0);
+  c.bezierCurveTo(k * 0.35, k * 0.05, k * 0.05, k * 0.35, 0, k);
+  c.bezierCurveTo(-k * 0.05, k * 0.35, -k * 0.35, k * 0.05, -k, 0);
+  c.bezierCurveTo(-k * 0.35, -k * 0.05, -k * 0.05, -k * 0.35, 0, -k);
+  c.closePath();
+  c.fillStyle = color;
+  c.fill();
+  c.restore();
+}
+
+// Squad poster from the OG board: blue page, rainbow header, blue crew body, blue footer.
 function cover(c: Ctx, write: TextWriter, squad: SquadPayload) {
   const n = squad.members.length;
-  rect(c, 0, 0, 1080, c.canvas.height, pink);
-  rect(c, 0, 0, 1080, 400, blue);
-  rect(c, 0, 0, 27, 400, lime);
-  dots(c, 560, 0, 520, 295, "#ffffff2b");
-  burst(c, 616, 258, 44);
-  burst(c, 598, 80, 22, white, 4);
+  rect(c, 0, 0, 1080, c.canvas.height, blue);
+  // header
+  c.save();
+  c.beginPath();
+  c.rect(560, 0, 520, 300);
+  c.clip();
+  dots(c, 560, 0, 520, 300, "#ffffff24");
+  c.restore();
   c.save();
   c.beginPath();
   c.rect(0, 0, 1080, 400);
   c.clip();
-  turn(c, 816, 377, -9, () => {
-    [ink, red, ink, lime, ink, pink, ink, blue].forEach((col, i) => disc(c, 0, 0, 205 - i * 20, col));
-  });
+  for (const [r, col] of [
+    [160, red],
+    [116, pink],
+    [72, lime],
+  ] as const) {
+    disc(c, 860, 340, r, col);
+    c.strokeStyle = ink;
+    c.lineWidth = 5;
+    c.beginPath();
+    c.arc(860, 340, r, 0, Math.PI * 2);
+    c.stroke();
+  }
+  burst(c, 592, 268, 32, white);
+  star(c, 657, 213, 34, lime);
+  star(c, 1024, 226, 24, white);
+  for (const [i, color] of [pink, lime, red, white, "#23b25a"].entries()) {
+    const base = 318 + i * 14;
+    c.beginPath();
+    c.moveTo(0, base);
+    for (let x = 0; x <= 1080; x += 6) c.lineTo(x, base + 8 * Math.sin(x / 60 + i * 0.7));
+    c.lineTo(1080, 404);
+    c.lineTo(0, 404);
+    c.closePath();
+    c.fillStyle = color;
+    c.fill();
+    c.lineWidth = 4;
+    c.strokeStyle = ink;
+    c.stroke();
+  }
   c.restore();
-  turn(c, 213, 55, -2, () => {
+  rect(c, 0, 400, 1080, 5, ink);
+  turn(c, 213, 56, -2, () => {
     rect(c, -164, -22, 328, 44, ink);
     write("Squad Wrapped · " + squad.year, -146, 0, 292, 36, 25, 800, lime, 1, true);
   });
@@ -193,35 +239,23 @@ function cover(c: Ctx, write: TextWriter, squad: SquadPayload) {
   c.shadowColor = ink;
   c.shadowOffsetX = 6;
   c.shadowOffsetY = 6;
-  write(squad.squadName.toUpperCase(), 48, 185, 565, 171, 85, 900, white, 2);
+  write(squad.squadName.toUpperCase(), 48, 185, 565, 171, 96, 900, white, 2);
   c.restore();
-  write(n + " friends. One year of commits.", 49, 300, 560, 40, 29, 800, white);
-  turn(c, 876, 105, 3, () => {
-    rect(c, -150, -68, 300, 136, lime, 5, 9);
-    write(squad.totalContributions.toLocaleString("en-US"), -130, -16, 260, 76, 75, 900);
-    write("contributions in " + squad.year, -128, 41, 260, 32, 23, 800, ink, 1, true);
+  write(n + " friends. One year of commits.", 49, 290, 560, 40, 29, 800, white);
+  turn(c, 882, 100, 3, () => {
+    rect(c, -150, -64, 300, 128, lime, 4, 8);
+    write(squad.totalContributions.toLocaleString("en-US"), -130, -16, 260, 74, 76, 900);
+    write("contributions in " + squad.year, -128, 40, 260, 30, 23, 800, ink, 1, true);
   });
-  for (const [i, color] of [red, lime, pink, white, "#23b25a"].entries()) {
-    c.beginPath();
-    c.moveTo(0, 339 + i * 13);
-    for (let x = 0; x <= 1080; x += 6) c.lineTo(x, 339 + i * 13 + 9 * Math.sin(x / 55 + i * 0.5));
-    c.lineTo(1080, 410);
-    c.lineTo(0, 410);
-    c.fillStyle = color;
-    c.fill();
-    c.lineWidth = 4;
-    c.strokeStyle = ink;
-    c.stroke();
-  }
-  rect(c, 0, 402, 1080, 10, pink);
-  rect(c, 0, 400, 1080, 5, ink);
-  write("The crew", 48, 468, 508, 58, 46, 800, ink, 1, true);
-  rect(c, 852, 443, 180, 49, ink);
-  write(n + " members", 871, 467, 151, 36, 25, 800, lime, 1, true);
+  // crew
+  write("The crew", 48, 473, 508, 58, 46, 800, white, 1, true);
+  rect(c, 852, 448, 180, 49, ink);
+  write(n + " members", 871, 472, 151, 36, 25, 800, lime, 1, true);
+  // footer
   const bottom = c.canvas.height - 110;
-  rect(c, 0, bottom, 1080, 110, ink);
-  write("Squad Wrapped", 48, bottom + 55, 460, 52, 35, 800, lime, 1, true);
-  write("Wrap your own squad", 738, bottom + 55, 294, 42, 27, 800, white);
+  rect(c, 0, bottom, 1080, 110, blue);
+  write("Squad Wrapped", 48, bottom + 55, 460, 52, 30, 800, white, 1, true);
+  write("Wrap your own squad", 738, bottom + 55, 294, 42, 30, 800, white);
 }
 
 function avatar(url: string): Promise<HTMLImageElement | null> {

@@ -213,7 +213,7 @@ export default function Loading({ squadName, usernames }: { squadName: string; u
           aria-valuemin={0}
           aria-valuemax={100}
         >
-          <div style={{ width: `${progress}%` }}>
+          <div className="progress-fill" style={{ width: "100%" }}>
             <span className="sw-glint" aria-hidden="true" />
           </div>
         </div>
