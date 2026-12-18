@@ -108,6 +108,26 @@ export default function Landing() {
           <div className="poster-art" aria-hidden="true">
             <Burst />
             <Zigzag />
+            <svg className="zigzag-m" viewBox="0 0 120 22">
+              <rect width="120" height="22" fill="#121212" />
+              <polyline
+                points="8.0,15.8 22.9,6.2 37.7,15.8 52.6,6.2 67.4,15.8 82.3,6.2 97.1,15.8 112.0,6.2"
+                fill="none"
+                stroke="#E2F21C"
+                strokeWidth="2"
+                strokeLinejoin="miter"
+              />
+            </svg>
+            <svg className="zigzag-d" viewBox="0 0 290 30">
+              <rect width="290" height="30" fill="#121212" />
+              <polyline
+                points="8.0,21.6 25.1,8.4 42.2,21.6 59.4,8.4 76.5,21.6 93.6,8.4 110.8,21.6 127.9,8.4 145.0,21.6 162.1,8.4 179.2,21.6 196.4,8.4 213.5,21.6 230.6,8.4 247.8,21.6 264.9,8.4 282.0,21.6"
+                fill="none"
+                stroke="#E2F21C"
+                strokeWidth="3"
+                strokeLinejoin="miter"
+              />
+            </svg>
             <i />
           </div>
           <div className="pitch-copy sw-up">

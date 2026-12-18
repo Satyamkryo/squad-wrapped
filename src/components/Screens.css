@@ -138,17 +138,14 @@
   align-items: center;
 }
 .shared-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+  display: contents;
 }
 .shared-art {
   position: relative;
   width: min(300px, 100%);
   aspect-ratio: 300 / 290;
   flex: none;
+  align-self: center;
   margin-top: auto;
 }
 .shared-art > span,
@@ -293,7 +290,7 @@
   background: #ff3b2f;
 }
 .shared-title {
-  margin: 0;
+  margin: 4px 0 auto;
   overflow-wrap: anywhere;
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -304,7 +301,7 @@
   text-wrap: balance;
 }
 .shared-actions {
-  margin-top: auto;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -340,6 +337,7 @@
 @media (min-width: 900px) {
   .shared-screen {
     padding: 40px 72px;
+    gap: 0;
   }
   .shared-logo {
     position: relative;
@@ -347,6 +345,7 @@
     font-size: 24px;
   }
   .shared-body {
+    flex: 1;
     display: grid;
     grid-template-columns: 525px 560px;
     grid-template-areas:
@@ -370,6 +369,7 @@
   }
   .shared-title {
     grid-area: title;
+    margin: 0;
     align-self: end;
     font-size: 54px;
     line-height: 1.08;
@@ -417,23 +417,23 @@
     background: #e2f21c;
   }
   .shared-deco-zig {
-    right: 0;
+    right: -1px;
     top: 0;
     width: 240px;
     height: 34px;
     background: #121212;
   }
   .shared-deco-half {
-    left: calc(50% - 130px);
-    bottom: 80px;
+    left: calc(50% - 58px);
+    bottom: 0;
     width: 210px;
     height: 101.5px;
     border-radius: 999px 999px 0 0;
     background: #23b25a;
   }
   .shared-deco-tilt {
-    right: 270px;
-    top: 100px;
+    right: 198px;
+    top: 180px;
     width: 91px;
     height: 90px;
     transform: rotate(15deg);
@@ -623,6 +623,7 @@
 }
 .lost-burst-in {
   display: none;
+  position: absolute;
 }
 .lost-gift-box {
   position: absolute;
@@ -641,6 +642,7 @@
   background: #121212;
 }
 .lost-eyes {
+  position: absolute;
   left: 30%;
   top: 9.52%;
   width: 40%;
@@ -701,7 +703,11 @@
   animation-delay: 0.85s;
 }
 .lost-copy {
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
 }
 .lost-title {
   margin: 0;
@@ -714,14 +720,17 @@
   text-align: center;
 }
 .lost-sub {
-  margin: -18px 0 0;
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
   color: #d6d6d6;
   text-align: center;
 }
+.lost-btn-desktop {
+  display: none !important;
+}
 .lost-btn {
-  margin-top: auto;
+  margin-top: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -758,7 +767,8 @@
     width: 560px;
   }
   .lost-zig,
-  .lost-corner {
+  .lost-corner,
+  .lost-burst {
     display: none;
   }
   .lost-sq-pink {
@@ -844,8 +854,6 @@
     top: 92.963%;
   }
   .lost-copy {
-    display: flex;
-    flex-direction: column;
     gap: 20px;
     width: 520px;
     align-items: flex-start;
@@ -855,6 +863,7 @@
     font-size: 50px;
     line-height: 1.08;
     text-align: left;
+    text-wrap: wrap;
     transform: rotate(-4deg);
     transform-origin: left center;
   }
@@ -862,6 +871,12 @@
     margin: 0;
     font-size: 20px;
     text-align: left;
+  }
+  .lost-btn-mobile {
+    display: none !important;
+  }
+  .lost-btn-desktop {
+    display: flex !important;
   }
   .lost-btn {
     align-self: flex-start;
@@ -885,8 +900,8 @@
     background: #23b25a;
   }
   .lost-deco-red {
-    left: calc(50% - 192px);
-    top: 724px;
+    left: calc(50% - 120px);
+    bottom: -124px;
     width: 240px;
     height: 220px;
     background: #ff3b2f;
@@ -913,8 +928,8 @@
     animation-delay: 0.4s;
   }
   .lost-deco-zig {
-    right: 72px;
-    bottom: 80px;
+    right: 0;
+    bottom: 0;
     width: 260px;
     height: 34px;
     background: #e2f21c;
@@ -1265,8 +1280,11 @@
 .oops-row-stuck .oops-pill {
   color: #ffffff;
 }
+.oops-actions-desktop {
+  display: none !important;
+}
 .oops-actions {
-  margin-top: auto;
+  margin-top: 0;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -1330,6 +1348,17 @@
   .oops-half {
     display: none;
   }
+  .oops-lid {
+    top: 24%;
+    height: 16.667%;
+  }
+  .oops-gift-box {
+    top: 42%;
+    height: 58%;
+  }
+  .oops-box-band {
+    top: 30.52%;
+  }
   .oops-zig-m {
     display: none;
   }
@@ -1367,6 +1396,12 @@
   .oops-row {
     min-height: 50px;
     padding-block: 6px;
+  }
+  .oops-actions-mobile {
+    display: none !important;
+  }
+  .oops-actions-desktop {
+    display: flex !important;
   }
   .oops-actions {
     margin-top: 0;
@@ -1417,7 +1452,7 @@
     background: #e2f21c;
   }
   .oops-deco-half {
-    left: -72px;
+    left: 0;
     bottom: 0;
     width: 220px;
     height: 110px;
@@ -1425,7 +1460,7 @@
     background: #23b25a;
   }
   .oops-deco-burst2 {
-    left: -22px;
+    left: 50px;
     top: 725px;
     width: 120px;
     height: 120px;
@@ -1451,4 +1486,11 @@
     width: 40px;
     height: 43px;
   }
+}
+
+/* Nested ribbon pieces inside the gift lids/boxes need their own absolute positioning. */
+.shared-lid-rib,
+.lost-lid-rib,
+.oops-lid-rib {
+  position: absolute;
 }

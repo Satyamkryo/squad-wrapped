@@ -28,7 +28,7 @@ export function SharedLink({ squad }: { squad: SquadPayload }) {
         </svg>
       </div>
       <svg className="shared-deco shared-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
-        <polygon points={BURST_POINTS} fill="#FFFFFF" />
+        <polygon points={OOPS_BURST_POINTS} fill="#FFFFFF" />
       </svg>
       <span className="shared-deco shared-deco-half bh-grow" style={{ animationDelay: ".3s" }} aria-hidden="true" />
       <span className="shared-deco shared-deco-tilt" aria-hidden="true">
@@ -160,11 +160,14 @@ export function BrokenLink() {
         <div className="bh-up lost-copy" style={{ animationDelay: ".6s" }}>
           <h1 className="lost-title">Nothing to unwrap here</h1>
           <p className="lost-sub">Check the link, or wrap a new squad.</p>
-          <Link href="/" className="bh-press lost-btn">
+          <Link href="/" className="bh-press lost-btn lost-btn-desktop">
             Wrap your own squad
           </Link>
         </div>
       </div>
+      <Link href="/" className="bh-up bh-press lost-btn lost-btn-mobile" style={{ animationDelay: ".85s" }}>
+        Wrap your own squad
+      </Link>
     </main>
   );
 }
@@ -268,7 +271,7 @@ export function CouldntWrap({
               );
             })}
           </div>
-          <div className="bh-up oops-actions" style={{ animationDelay: ".9s" }}>
+          <div className="bh-up oops-actions oops-actions-desktop" style={{ animationDelay: ".9s" }}>
             <button type="button" className="bh-press oops-btn oops-btn-retry" onClick={onRetry}>
               Try again
             </button>
@@ -277,6 +280,14 @@ export function CouldntWrap({
             </Link>
           </div>
         </div>
+      </div>
+      <div className="bh-up oops-actions oops-actions-mobile" style={{ animationDelay: ".9s" }}>
+        <button type="button" className="bh-press oops-btn oops-btn-retry" onClick={onRetry}>
+          Try again
+        </button>
+        <Link href="/" className="bh-press oops-btn oops-btn-edit">
+          Edit usernames
+        </Link>
       </div>
     </main>
   );

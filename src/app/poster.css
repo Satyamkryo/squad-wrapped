@@ -1000,3 +1000,238 @@
     padding: 115px 0 100px;
   }
 }
+
+/* Desktop hero metrics from the MainDesktop board (1440 canvas: 740px hero, 56px padding). */
+.poster-art .zigzag-d {
+  display: none;
+}
+@media (min-width: 821px) {
+  .landing {
+    grid-template-columns: 51.39% 48.61%;
+  }
+  .mast {
+    padding: 40px 56px;
+  }
+  .pitch-copy {
+    width: 100%;
+    padding: 0 56px;
+    position: relative;
+    top: -4.5px;
+  }
+  .pitch h1 {
+    font-size: clamp(56px, 6.667vw, 128px);
+    line-height: 0.98;
+  }
+  .pitch p {
+    font-size: clamp(16px, 1.389vw, 26px);
+    line-height: 1.4;
+    max-width: 23em;
+    margin: 22px 0 0;
+  }
+  .parade {
+    width: min(100%, 500px);
+    max-width: 500px;
+    margin: 22px 0 0;
+  }
+  .poster-art .zigzag {
+    display: none;
+  }
+  .poster-art .zigzag-d {
+    display: block;
+    position: absolute;
+    left: 4.73%;
+    top: 84.44%;
+    width: 39.19%;
+    height: auto;
+  }
+}
+.pitch p {
+  letter-spacing: 0;
+}
+
+/* Mobile landing metrics from the Main board (375 x 812: 356px hero, form fills the rest). */
+.poster-art .zigzag-m {
+  display: none;
+}
+@media (max-width: 820px) {
+  .landing {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .mast {
+    padding: 18px 20px 0;
+    align-items: center;
+  }
+  .mast .help {
+    display: none;
+  }
+  .wordmark {
+    gap: 10px;
+  }
+  .pitch {
+    display: block;
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: 356px;
+    box-sizing: border-box;
+    padding: 18px 20px 0;
+    border: 0;
+    border-bottom: 3px solid var(--black);
+    overflow: hidden;
+  }
+  .pitch-copy {
+    width: 100%;
+    padding: 62px 0 0;
+    top: 0;
+    position: static;
+    text-align: left;
+  }
+  .pitch h1 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 0.98;
+    text-align: left;
+  }
+  .pitch p {
+    margin: 10px 0 0;
+    max-width: 300px;
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .parade {
+    display: block;
+    width: 280px;
+    max-width: none;
+    height: 120px;
+    margin: -14px 0 0;
+  }
+  .poster-art .zigzag,
+  .poster-art .zigzag-d {
+    display: none;
+  }
+  .poster-art .zigzag-m {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 92.7%;
+    width: 120px;
+    height: 22px;
+  }
+  .landing .builder {
+    flex: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 20px 0;
+    justify-self: auto;
+  }
+  .landing .builder h2 {
+    font-size: 26px;
+    line-height: 1.05;
+    margin: 0;
+  }
+  .landing .prizes {
+    gap: 8px;
+    margin: 12px 0 0;
+  }
+  .landing .prizes span {
+    height: 34px;
+    padding: 0 12px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .landing .field {
+    margin-top: 10px;
+  }
+  .landing .field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 8px;
+  }
+  .landing .field-label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .landing .field-row small {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a4a4a;
+  }
+  .landing .text-input {
+    height: 46px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font: 600 16px/20px var(--font-outfit), system-ui, sans-serif;
+  }
+  .landing .user-input-row .text-input {
+    padding-left: 34px;
+  }
+  .landing .user-input-row {
+    gap: 10px;
+  }
+  .landing .builder .btn-add {
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--black);
+    font: 800 15px var(--font-outfit), system-ui, sans-serif;
+  }
+  .landing .field-count {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a4a4a;
+  }
+  .landing .ticket {
+    margin-top: 10px;
+    padding-top: 0;
+  }
+  .landing .wrap-button {
+    height: 56px;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .landing .privacy {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a4a4a;
+    justify-content: center;
+    text-align: center;
+  }
+  .landing footer {
+    margin-top: auto;
+    padding: 12px 20px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a4a4a;
+    text-align: center;
+  }
+}
+
+/* Very narrow phones: keep the header on one line and let the hero grow with its text. */
+@media (max-width: 360px) {
+  .wordmark {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .wordmark .logo-mark {
+    width: 24px;
+    height: 26px;
+  }
+  .mast .demo {
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+  .pitch {
+    height: auto;
+    min-height: 356px;
+    padding-bottom: 14px;
+  }
+}
