@@ -930,10 +930,17 @@
     grid-template-columns: 1fr 1.05fr;
     grid-template-rows: auto 1fr auto auto auto 1fr;
     column-gap: 7vw;
-    padding: 32px 6vw;
+    row-gap: 0;
+    padding: 56px 6vw 32px;
   }
   .wrapping .screen-head {
-    grid-column: 1/-1;
+    grid-column: auto;
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+    margin: 0 6vw;
+    height: auto;
   }
   .wrapping .screen-center {
     display: contents;
@@ -960,15 +967,18 @@
   }
   .wrapping .screen-title {
     text-align: left;
-    font-size: clamp(36px, 4vw, 72px);
+    font-size: clamp(36px, 4.444vw, 80px);
+    line-height: 1;
   }
   .wrapping .loading-chips {
     grid-area: 4/2;
     max-width: none;
+    margin-top: 26px;
   }
   .wrapping .loading-foot {
     grid-area: 5/2;
     width: 100%;
+    margin-top: 26px;
   }
 }
 
