@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, wrapSquad } from "@/lib/api";
 import type { SquadPayload } from "@/lib/types";
+import { errorCopy } from "@/lib/errorCopy";
+import { CouldntWrap } from "./Screens";
 
 const LINES = [
   "counting commits made after 2 AM",
@@ -29,29 +31,6 @@ function makeLoadingCells(count: number) {
 const CELLS = makeLoadingCells(24);
 
 type Status = "pending" | "reading" | "done";
-
-function errorCopy(code: string, username?: string): { title: string; sub: string } {
-  switch (code) {
-    case "rate_limited":
-    case "github_rate_limited":
-      return { title: "GitHub needs a breather", sub: "Too many wraps at once. Try again in a minute." };
-    case "unknown_user":
-      return {
-        title: "Couldn't find that user",
-        sub: username ? `@${username} isn't on GitHub. Check the spelling and try again.` : "One of those usernames isn't on GitHub.",
-      };
-    case "invalid_username":
-      return { title: "Couldn't find that user", sub: "One of those usernames isn't valid. Edit the list and try again." };
-    case "github_not_configured":
-      return { title: "Wrapping is taking a nap", sub: "The wrap service isn't configured yet. Try again later." };
-    case "too_many_users":
-      return { title: "Squad's too big", sub: "Up to 8 usernames fit in one wrap." };
-    case "too_few_users":
-      return { title: "Squad's too small", sub: "Add at least 2 GitHub usernames." };
-    default:
-      return { title: "GitHub needs a breather", sub: "Something went wrong while wrapping. Try again in a minute." };
-  }
-}
 
 export default function Loading({ squadName, usernames }: { squadName: string; usernames: string[] }) {
   const router = useRouter();
@@ -137,81 +116,7 @@ export default function Loading({ squadName, usernames }: { squadName: string; u
   if (phase === "failed") {
     const copy = errorCopy(err?.code || "server_error", err?.username);
     const stuckIdx = err?.username ? usernames.findIndex((u) => u.toLowerCase() === err.username?.toLowerCase()) : -1;
-    return (
-      <main className="screen">
-        <div className="screen-head">
-          <Link href="/" className="logo">
-            Squad Wrapped
-          </Link>
-          <span className="screen-squad">{squadName}</span>
-        </div>
-
-        <div className="screen-center with-art">
-          <div className="art-col">
-            <div className="sleep-art" aria-hidden="true">
-              <span className="sleep-z" style={{ left: 196, top: 40, fontSize: 26, color: "#FFD23F" }}>
-                z
-              </span>
-              <span className="sleep-z" style={{ left: 214, top: 20, fontSize: 18, color: "#fff", animationDelay: "1.2s" }}>
-                z
-              </span>
-              <div className="sleep-box">
-                <div className="sleep-cells">
-                  {Array.from({ length: 42 }, (_, i) => {
-                    const levels = ["#FFC400", "#FFC400", "#FFE38A", "#FFE38A", "#E0B000", "#FFFFFF"];
-                    const h = Math.abs(Math.sin(i * 41.17 + 2.3) * 43758.5453) % 1;
-                    return <span key={i} style={{ background: levels[Math.floor(h * levels.length)] }} />;
-                  })}
-                </div>
-                <div className="sleep-ribv" />
-                <div className="sleep-ribh-l" />
-                <div className="sleep-ribh-r" />
-                <svg className="sleep-end l" viewBox="0 0 40 60" aria-hidden="true">
-                  <path d="M30 0 L40 0 C 40 24, 22 30, 18 56 L4 52 C 10 30, 28 22, 30 0 Z" fill="#FF4B2B" />
-                  <path d="M18 56 L4 52 L8 60 Z" fill="#0B1B66" />
-                </svg>
-                <svg className="sleep-end r" viewBox="0 0 40 60" aria-hidden="true">
-                  <path d="M0 0 L10 0 C 12 22, 30 30, 36 52 L22 56 C 18 30, 0 24, 0 0 Z" fill="#FF4B2B" />
-                  <path d="M22 56 L36 52 L32 60 Z" fill="#0B1B66" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-col">
-            <div className="sw-up" style={{ animationDelay: ".5s" }}>
-              <h1 className="screen-title">{copy.title}</h1>
-              <p className="screen-sub" style={{ marginTop: 10 }}>
-                {copy.sub}
-              </p>
-            </div>
-
-            <div className="failed-list sw-up" style={{ animationDelay: ".7s" }}>
-              {usernames.map((u, i) => {
-                const isStuck = i === stuckIdx || (stuckIdx < 0 && i === usernames.length - 1);
-                return (
-                  <div key={u} className={`failed-row ${isStuck ? "stuck" : "waiting"}`}>
-                    <span className="av">{u[0]?.toUpperCase()}</span>
-                    <span className="name">@{u}</span>
-                    <span className="pill">{isStuck ? "Stuck here" : "Waiting"}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        <div className="screen-actions sw-up" style={{ animationDelay: ".9s" }}>
-          <button type="button" className="btn-yellow sw-press" onClick={run}>
-            <span className="sw-shine" aria-hidden="true" />
-            <span>Try again</span>
-          </button>
-          <Link href="/" className="btn-outline">
-            Edit usernames
-          </Link>
-        </div>
-      </main>
-    );
+    return <CouldntWrap squadName={squadName} usernames={usernames} title={copy.title} sub={copy.sub} stuckIdx={stuckIdx} onRetry={run} />;
   }
 
   return (

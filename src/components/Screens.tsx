@@ -154,3 +154,110 @@ export function BrokenLink() {
     </main>
   );
 }
+
+const OOPS_BURST_POINTS =
+  "50.0,0.0 57.1,23.4 75.0,6.7 69.4,30.6 93.3,25.0 76.6,42.9 100.0,50.0 76.6,57.1 93.3,75.0 69.4,69.4 75.0,93.3 57.1,76.6 50.0,100.0 42.9,76.6 25.0,93.3 30.6,69.4 6.7,75.0 23.4,57.1 0.0,50.0 23.4,42.9 6.7,25.0 30.6,30.6 25.0,6.7 42.9,23.4";
+const OOPS_ZIG_MOBILE = "8.0,14.4 24.8,5.6 41.5,14.4 58.2,5.6 75.0,14.4 91.8,5.6 108.5,14.4 125.2,5.6 142.0,14.4";
+const OOPS_ZIG_DESKTOP =
+  "8.0,28.8 24.7,11.2 41.4,28.8 58.1,11.2 74.8,28.8 91.5,11.2 108.2,28.8 124.9,11.2 141.6,28.8 158.4,11.2 175.1,28.8 191.8,11.2 208.5,28.8 225.2,11.2 241.9,28.8 258.6,11.2 275.3,28.8 292.0,11.2";
+const OOPS_AVATARS = ["#E2F21C", "#23B25A", "#FF9ED8", "#3A36F2", "#FF3B2F", "#FFFFFF"];
+
+export function CouldntWrap({
+  squadName,
+  usernames,
+  title,
+  sub,
+  stuckIdx,
+  onRetry,
+}: {
+  squadName: string;
+  usernames: string[];
+  title: string;
+  sub: string;
+  stuckIdx: number;
+  onRetry: () => void;
+}) {
+  return (
+    <main className="oops-screen">
+      <div className="oops-head">
+        <Link href="/" className="oops-logo">
+          Squad Wrapped
+        </Link>
+        <span className="oops-squad">{squadName}</span>
+      </div>
+      <span className="oops-deco oops-deco-circle" aria-hidden="true" />
+      <span className="oops-deco oops-deco-sq" aria-hidden="true" />
+      <svg className="oops-deco oops-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
+        <polygon points={OOPS_BURST_POINTS} fill="#FFFFFF" />
+      </svg>
+      <div className="oops-body">
+        <div className="oops-art" aria-hidden="true">
+          <span className="oops-sq" />
+          <span className="bh-grow oops-circle" style={{ animationDelay: ".05s" }} />
+          <svg className="bh-spin oops-burst" viewBox="0 0 100 100">
+            <polygon points={OOPS_BURST_POINTS} fill="#FFFFFF" />
+          </svg>
+          <div className="oops-zig oops-zig-m">
+            <svg viewBox="0 0 150 20">
+              <polyline points={OOPS_ZIG_MOBILE} fill="none" stroke="#FF9ED8" strokeWidth="2" strokeLinejoin="miter" />
+            </svg>
+          </div>
+          <div className="oops-zig oops-zig-d">
+            <svg viewBox="0 0 300 40">
+              <polyline points={OOPS_ZIG_DESKTOP} fill="none" stroke="#FF9ED8" strokeWidth="2" strokeLinejoin="miter" />
+            </svg>
+          </div>
+          <span className="bh-grow oops-half" style={{ animationDelay: ".15s" }} />
+          <div className="bh-jolt oops-gift">
+            <div className="oops-gift-in">
+              <div className="oops-gift-top">
+                <span className="oops-ear oops-ear-l" />
+                <span className="oops-ear oops-ear-r" />
+                <span className="oops-lid">
+                  <span className="oops-lid-rib" />
+                </span>
+              </div>
+              <div className="oops-gift-box">
+                <span className="oops-box-rib" />
+                <span className="oops-box-band" />
+              </div>
+            </div>
+          </div>
+          <span className="bh-z oops-zz1">z</span>
+          <span className="bh-z oops-zz2">z</span>
+          <svg className="bh-tw oops-star" viewBox="0 0 40 40">
+            <path d={TWINKLE_PATH} fill="#121212" />
+          </svg>
+        </div>
+        <div className="oops-right">
+          <div className="bh-up oops-copy" style={{ animationDelay: ".5s" }}>
+            <h1 className="oops-title">{title}</h1>
+            <p className="oops-sub">{sub}</p>
+          </div>
+          <div className="bh-up oops-list" style={{ animationDelay: ".7s" }}>
+            {usernames.map((u, i) => {
+              const isStuck = i === stuckIdx || (stuckIdx < 0 && i === usernames.length - 1);
+              return (
+                <div key={u + i} className={`oops-row ${isStuck ? "oops-row-stuck bh-stuck" : ""}`}>
+                  <span className="oops-av" style={{ background: OOPS_AVATARS[i % OOPS_AVATARS.length] }}>
+                    {u[0]?.toUpperCase()}
+                  </span>
+                  <span className="oops-name">@{u}</span>
+                  <span className="oops-pill">{isStuck ? "Stuck here" : "Waiting"}</span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="bh-up oops-actions" style={{ animationDelay: ".9s" }}>
+            <button type="button" className="bh-press oops-btn oops-btn-retry" onClick={onRetry}>
+              Try again
+            </button>
+            <Link href="/" className="bh-press oops-btn oops-btn-edit">
+              Edit usernames
+            </Link>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
