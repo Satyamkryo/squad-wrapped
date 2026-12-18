@@ -81,66 +81,75 @@ export function SharedLink({ squad }: { squad: SquadPayload }) {
   );
 }
 
-const BROKEN_BITS = [
-  { left: 10, top: 232, color: "#FFFFFF", rot: "-18deg", delay: ".5s" },
-  { left: 34, top: 240, color: "#6F84FF", rot: "24deg", delay: ".65s" },
-  { left: 214, top: 236, color: "#FFD23F", rot: "12deg", delay: ".6s" },
-  { left: 236, top: 226, color: "#7FE3B8", rot: "-30deg", delay: ".75s" },
-  { left: 200, top: 244, color: "#6F84FF", rot: "40deg", delay: ".85s" },
-];
+const LOST_BURST_POINTS =
+  "50.0,0.0 57.8,21.0 75.0,6.7 71.2,28.8 93.3,25.0 79.0,42.2 100.0,50.0 79.0,57.8 93.3,75.0 71.2,71.2 75.0,93.3 57.8,79.0 50.0,100.0 42.2,79.0 25.0,93.3 28.8,71.2 6.7,75.0 21.0,57.8 0.0,50.0 21.0,42.2 6.7,25.0 28.8,28.8 25.0,6.7 42.2,21.0";
+const LOST_ZIG_MOBILE = "8.0,14.4 23.7,5.6 39.3,14.4 55.0,5.6 70.7,14.4 86.3,5.6 102.0,14.4";
+const LOST_ZIG_DESKTOP =
+  "8.0,24.5 25.4,9.5 42.9,24.5 60.3,9.5 77.7,24.5 95.1,9.5 112.6,24.5 130.0,9.5 147.4,24.5 164.9,9.5 182.3,24.5 199.7,9.5 217.1,24.5 234.6,9.5 252.0,24.5";
 
 export function BrokenLink() {
   return (
-    <main className="screen">
-      <div className="screen-head">
-        <Link href="/" className="logo">
-          Squad Wrapped
-        </Link>
+    <main className="lost-screen">
+      <span className="lost-logo">Squad Wrapped</span>
+      <span className="lost-deco lost-deco-pink" aria-hidden="true" />
+      <span className="lost-deco lost-deco-red" aria-hidden="true" />
+      <svg className="lost-deco lost-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
+        <polygon points={LOST_BURST_POINTS} fill="#E2F21C" />
+      </svg>
+      <svg className="lost-deco lost-deco-star bh-tw" aria-hidden="true" viewBox="0 0 40 40">
+        <path d={TWINKLE_PATH} fill="#E2F21C" />
+      </svg>
+      <div className="lost-deco lost-deco-zig" aria-hidden="true">
+        <svg viewBox="0 0 260 34">
+          <polyline points={LOST_ZIG_DESKTOP} fill="none" stroke="#121212" strokeWidth="3" strokeLinejoin="miter" />
+        </svg>
       </div>
-      <div className="screen-center with-art">
-        <div className="art-col">
-          <div className="broken-art" aria-hidden="true">
-            <div className="broken-lid">
-              <svg viewBox="0 0 120 60">
-                <path d="M60 56 C 30 56, 6 40, 14 18 C 22 0, 48 20, 60 56 Z" fill="#FF4B2B" />
-                <path d="M60 56 C 90 56, 114 40, 106 18 C 98 0, 72 20, 60 56 Z" fill="#FF4B2B" />
-              </svg>
-              <div className="broken-lid-bar">
-                <i />
-              </div>
-            </div>
-            <div className="broken-box">
-              <div className="hole" />
-              <svg className="eyes" viewBox="0 0 60 14">
-                <circle cx="12" cy="7" r="5" fill="#FFFFFF" />
-                <circle cx="48" cy="7" r="5" fill="#FFFFFF" />
-              </svg>
-              <div className="ribv" />
-              <div className="ribh" />
-            </div>
-            {BROKEN_BITS.map((b, i) => (
-              <span
-                key={i}
-                className="broken-bit"
-                style={{ left: b.left, top: b.top, background: b.color, animationDelay: b.delay, ["--r" as string]: b.rot }}
-              />
-            ))}
+      <div className="lost-body">
+        <div className="lost-art" aria-hidden="true">
+          <span className="lost-sq-pink" />
+          <span className="lost-sq-blue" />
+          <svg className="bh-spin lost-burst" viewBox="0 0 100 100">
+            <polygon points={LOST_BURST_POINTS} fill="#E2F21C" />
+          </svg>
+          <span className="bh-grow lost-corner" style={{ animationDelay: ".2s" }} />
+          <div className="lost-zig">
+            <svg viewBox="0 0 110 20">
+              <polyline points={LOST_ZIG_MOBILE} fill="none" stroke="#121212" strokeWidth="2" strokeLinejoin="miter" />
+            </svg>
           </div>
-        </div>
-        <div className="text-col">
-          <div className="sw-up" style={{ animationDelay: ".6s" }}>
-            <h1 className="screen-title display">Nothing to unwrap here</h1>
-            <p className="screen-sub" style={{ marginTop: 10 }}>
-              Check the link, or wrap a new squad.
-            </p>
+          <div className="bh-pop lost-gift" style={{ animationDelay: ".2s" }}>
+            <div className="lost-gift-top">
+              <span className="lost-ear lost-ear-l" />
+              <span className="lost-ear lost-ear-r" />
+              <span className="lost-lid">
+                <span className="lost-lid-rib" />
+              </span>
+              <svg className="bh-spin lost-burst-in" viewBox="0 0 100 100">
+                <polygon points={LOST_BURST_POINTS} fill="#E2F21C" />
+              </svg>
+            </div>
+            <div className="lost-gift-box">
+              <span className="lost-band" />
+              <svg className="bh-eye lost-eyes" viewBox="0 0 60 14">
+                <circle cx="12" cy="7" r="6" fill="#FFFFFF" />
+                <circle cx="48" cy="7" r="6" fill="#FFFFFF" />
+              </svg>
+              <span className="lost-box-rib" />
+            </div>
           </div>
+          <span className="bh-bit lost-bit lost-bit-1" />
+          <span className="bh-bit lost-bit lost-bit-2" />
+          <span className="bh-bit lost-bit lost-bit-3" />
+          <span className="bh-bit lost-bit lost-bit-4" />
+          <span className="bh-bit lost-bit lost-bit-5" />
         </div>
-      </div>
-      <div className="screen-actions sw-up" style={{ animationDelay: ".85s" }}>
-        <Link href="/" className="btn-yellow sw-press">
-          <span className="sw-shine" aria-hidden="true" />
-          <span>Wrap your own squad</span>
-        </Link>
+        <div className="bh-up lost-copy" style={{ animationDelay: ".6s" }}>
+          <h1 className="lost-title">Nothing to unwrap here</h1>
+          <p className="lost-sub">Check the link, or wrap a new squad.</p>
+          <Link href="/" className="bh-press lost-btn">
+            Wrap your own squad
+          </Link>
+        </div>
       </div>
     </main>
   );

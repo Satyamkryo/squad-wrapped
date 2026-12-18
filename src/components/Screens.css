@@ -415,3 +415,405 @@
     height: 110px;
   }
 }
+
+/* 6 · Broken link */
+@keyframes bh-fallbit {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) rotate(0);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--r));
+  }
+}
+@keyframes bh-peek {
+  0%,
+  70%,
+  100% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(0.1);
+  }
+  80% {
+    transform: scaleY(1);
+  }
+}
+.bh-bit {
+  animation: bh-fallbit 0.8s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.bh-eye {
+  transform-origin: 50% 50%;
+  animation: bh-peek 3.6s ease-in-out 1.4s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bh-bit,
+  .bh-eye {
+    animation: none;
+  }
+}
+.lost-screen {
+  position: relative;
+  overflow: hidden;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #121212;
+  color: #ffffff;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.lost-logo {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  font-size: 15px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.lost-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.lost-art {
+  position: relative;
+  width: min(280px, 100%);
+  aspect-ratio: 280 / 270;
+  flex: none;
+}
+.lost-art > span,
+.lost-art > svg,
+.lost-art > div {
+  position: absolute;
+}
+.lost-sq-pink {
+  left: 18.57%;
+  top: 11.11%;
+  width: 71.43%;
+  height: 77.78%;
+  background: #ff9ed8;
+}
+.lost-sq-blue {
+  left: 12.14%;
+  top: 5.19%;
+  width: 71.43%;
+  height: 77.78%;
+  background: #3a36f2;
+  border: 3px solid #ffffff;
+  box-sizing: border-box;
+}
+.lost-burst {
+  left: 22.14%;
+  top: 14.81%;
+  width: 53.57%;
+  aspect-ratio: 1;
+}
+.lost-corner {
+  left: 73.57%;
+  top: 0;
+  width: 26.43%;
+  aspect-ratio: 1;
+  border-radius: 0 0 0 100%;
+  background: #ff3b2f;
+}
+.lost-zig {
+  left: 0;
+  top: 90.37%;
+  width: 39.29%;
+  aspect-ratio: 110 / 20;
+  background: #e2f21c;
+}
+.lost-zig svg,
+.lost-deco-zig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lost-gift {
+  left: 23.21%;
+  top: 24.44%;
+  width: 53.57%;
+  height: 67.4%;
+}
+.lost-gift-top {
+  position: absolute;
+  inset: 0;
+  transform: translate(-28%, -26.37%) rotate(-22deg);
+  transform-origin: 10% 30%;
+}
+.lost-gift-top > span,
+.lost-gift-box > span {
+  position: absolute;
+}
+.lost-ear {
+  top: 0;
+  width: 30%;
+  height: 24.7%;
+  background: #ff9ed8;
+}
+.lost-ear-l {
+  left: 20%;
+  border-radius: 50% 50% 0 50%;
+}
+.lost-ear-r {
+  left: 50%;
+  border-radius: 50% 50% 50% 0;
+}
+.lost-lid {
+  left: -6%;
+  top: 23.6%;
+  width: 112%;
+  height: 16.5%;
+  background: #23b25a;
+  overflow: hidden;
+}
+.lost-lid-rib {
+  left: 42.86%;
+  top: 0;
+  bottom: 0;
+  width: 14.29%;
+  background: #e2f21c;
+}
+.lost-burst-in {
+  display: none;
+}
+.lost-gift-box {
+  position: absolute;
+  left: 0;
+  top: 42.3%;
+  width: 100%;
+  height: 57.7%;
+  background: #23b25a;
+  overflow: hidden;
+}
+.lost-band {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 32.38%;
+  background: #121212;
+}
+.lost-eyes {
+  left: 30%;
+  top: 9.52%;
+  width: 40%;
+  aspect-ratio: 60 / 14;
+}
+.lost-box-rib {
+  left: 42%;
+  top: 0;
+  bottom: 0;
+  width: 16%;
+  background: #e2f21c;
+}
+.lost-bit {
+  width: 6.43%;
+  aspect-ratio: 1;
+}
+.lost-bit-1 {
+  left: 5%;
+  top: 87.4%;
+  border-radius: 50%;
+  background: #e2f21c;
+  --r: -18deg;
+  transform: rotate(-18deg);
+  animation-delay: 0.5s;
+}
+.lost-bit-2 {
+  left: 14.29%;
+  top: 91.11%;
+  background: #ff9ed8;
+  --r: 24deg;
+  transform: rotate(24deg);
+  animation-delay: 0.65s;
+}
+.lost-bit-3 {
+  left: 79.29%;
+  top: 88.89%;
+  background: #ff3b2f;
+  --r: 12deg;
+  transform: rotate(12deg);
+  animation-delay: 0.6s;
+}
+.lost-bit-4 {
+  left: 87.86%;
+  top: 84.44%;
+  border-radius: 50%;
+  background: #23b25a;
+  --r: -30deg;
+  transform: rotate(-30deg);
+  animation-delay: 0.75s;
+}
+.lost-bit-5 {
+  left: 72.86%;
+  top: 92.59%;
+  border-radius: 0 100% 0 0;
+  background: #ffffff;
+  --r: 40deg;
+  transform: rotate(40deg);
+  animation-delay: 0.85s;
+}
+.lost-copy {
+  display: contents;
+}
+.lost-title {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-size: 24px;
+  line-height: 1.12;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-align: center;
+}
+.lost-sub {
+  margin: -18px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #d6d6d6;
+  text-align: center;
+}
+.lost-btn {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 2px solid #e2f21c;
+  background: #e2f21c;
+  color: #121212;
+  box-shadow: 5px 5px 0 #ff9ed8;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+.lost-deco {
+  display: none;
+}
+@media (min-width: 900px) {
+  .lost-screen {
+    padding: 40px 72px;
+    gap: 0;
+  }
+  .lost-logo {
+    position: relative;
+    z-index: 3;
+    font-size: 18px;
+  }
+  .lost-body {
+    flex-direction: row;
+    gap: 110px;
+  }
+  .lost-art {
+    width: 560px;
+  }
+  .lost-zig {
+    display: none;
+  }
+  .lost-burst-in {
+    display: block;
+    left: 38.8%;
+    top: 46.25%;
+    width: 43.1%;
+    aspect-ratio: 1;
+  }
+  .lost-bit {
+    width: 5.46%;
+  }
+  .lost-bit-1 {
+    left: 66.07%;
+    top: 88.52%;
+  }
+  .lost-bit-2 {
+    left: 73.93%;
+    top: 93.7%;
+  }
+  .lost-bit-3 {
+    left: 81.79%;
+    top: 87.78%;
+  }
+  .lost-bit-4 {
+    left: 89.29%;
+    top: 92.96%;
+  }
+  .lost-bit-5 {
+    left: 94.46%;
+    top: 85.56%;
+  }
+  .lost-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 520px;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .lost-title {
+    font-size: 50px;
+    line-height: 1.08;
+    text-align: left;
+  }
+  .lost-sub {
+    margin: 0;
+    font-size: 20px;
+    text-align: left;
+  }
+  .lost-btn {
+    align-self: flex-start;
+    margin-top: 10px;
+    width: auto;
+    height: 58px;
+    padding: 0 30px;
+    box-shadow: 6px 6px 0 #ff9ed8;
+  }
+  .lost-deco {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+  }
+  .lost-deco-pink {
+    left: -80px;
+    bottom: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: #ff9ed8;
+  }
+  .lost-deco-red {
+    right: 0;
+    top: 0;
+    width: 240px;
+    height: 220px;
+    background: #ff3b2f;
+  }
+  .lost-deco-burst {
+    right: 70px;
+    top: 140px;
+    width: 110px;
+    height: 110px;
+  }
+  .lost-deco-star {
+    right: 100px;
+    top: 600px;
+    width: 40px;
+    height: 40px;
+    animation-delay: 0.4s;
+  }
+  .lost-deco-zig {
+    right: 72px;
+    bottom: 80px;
+    width: 260px;
+    height: 34px;
+    background: #e2f21c;
+  }
+}

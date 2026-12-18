@@ -639,117 +639,6 @@ button {
   }
 }
 
-/* broken box */
-.broken-art {
-  position: relative;
-  width: 260px;
-  height: 260px;
-}
-.broken-lid {
-  position: absolute;
-  z-index: 3;
-  left: 34px;
-  top: 8px;
-  width: 196px;
-  height: 92px;
-  animation: sw-pop-lid 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.3s both;
-}
-@keyframes sw-pop-lid {
-  from {
-    transform: translateY(10px) rotate(6deg);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-.broken-lid svg {
-  position: absolute;
-  left: 38px;
-  top: 0;
-  width: 120px;
-  height: 60px;
-}
-.broken-lid-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--yellow);
-  overflow: hidden;
-}
-.broken-lid-bar i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 84px;
-  width: 28px;
-  background: var(--red);
-}
-.broken-box {
-  position: absolute;
-  left: 40px;
-  right: 40px;
-  top: 118px;
-  height: 130px;
-  border-radius: 0 0 14px 14px;
-  background: var(--yellow);
-  overflow: hidden;
-  animation: sw-up 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) 0.15s both;
-}
-.broken-box .hole {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 34px;
-  background: var(--ink);
-  border-radius: 0 0 50% 50% / 0 0 18px 18px;
-}
-.broken-box .eyes {
-  position: absolute;
-  left: 60px;
-  top: 10px;
-  width: 60px;
-  height: 14px;
-}
-.broken-box .ribv {
-  position: absolute;
-  top: 34px;
-  bottom: 0;
-  left: 76px;
-  width: 28px;
-  background: var(--red);
-}
-.broken-box .ribh {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 74px;
-  height: 26px;
-  background: var(--red);
-}
-.broken-bit {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  animation: sw-bit 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-@keyframes sw-bit {
-  from {
-    opacity: 0;
-    transform: scale(0) rotate(0);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(var(--r));
-  }
-}
-
 /* sleeping gift (failed) */
 .sleep-art {
   position: relative;
@@ -1560,7 +1449,6 @@ button {
     max-width: 520px;
     font-size: 16px;
   }
-  .broken-art,
   .sleep-art {
     transform: scale(1.35);
   }
@@ -1739,9 +1627,6 @@ button {
   .sw-caret,
   .sw-dot,
   .sw-glint,
-  .broken-lid,
-  .broken-box,
-  .broken-bit,
   .sleep-z,
   .story .rise,
   .story .pop,
