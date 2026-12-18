@@ -185,6 +185,9 @@ function StoryArrow() {
   );
 }
 
+// Keep the generated jingle soft under the story voice and UI sounds.
+const JINGLE_VOLUME = 0.2;
+
 export default function Story({ squad, onFinish }: { squad: SquadPayload; onFinish?: () => void }) {
   const router = useRouter();
   const total = 1 + squad.members.length; // intro + one slide per member
@@ -199,6 +202,7 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
   useEffect(() => {
     const el = jingleRef.current;
     if (!el) return;
+    el.volume = JINGLE_VOLUME;
     if (soundOn) {
       el.play().catch(() => {
         /* autoplay blocked until first tap — retried on the first gesture */
@@ -250,10 +254,12 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
         const el = jingleRef.current;
+        if (el) el.volume = JINGLE_VOLUME;
         if (el && soundOn && el.paused) el.play().catch(() => {});
       }}
       onPointerDown={() => {
         const el = jingleRef.current;
+        if (el) el.volume = JINGLE_VOLUME;
         if (el && soundOn && el.paused) el.play().catch(() => {});
       }}
       onTouchEnd={(e) => {

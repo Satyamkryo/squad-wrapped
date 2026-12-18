@@ -126,6 +126,9 @@
   gap: 20px;
 }
 .shared-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 900;
   letter-spacing: -0.035em;
   font-size: 15px;
@@ -476,6 +479,9 @@
   gap: 26px;
 }
 .lost-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 900;
   letter-spacing: -0.035em;
   font-size: 15px;
@@ -908,6 +914,9 @@
   height: 40px;
 }
 .oops-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: inherit;
   text-decoration: none;
   font-weight: 900;
@@ -1303,5 +1312,21 @@
     top: 120px;
     width: 110px;
     height: 110px;
+  }
+}
+
+.shared-logo .logo-mark,
+.lost-logo .logo-mark,
+.oops-logo .logo-mark {
+  width: 22px;
+  height: 24px;
+  flex: none;
+}
+@media (min-width: 900px) {
+  .shared-logo .logo-mark,
+  .lost-logo .logo-mark,
+  .oops-logo .logo-mark {
+    width: 24px;
+    height: 26px;
   }
 }

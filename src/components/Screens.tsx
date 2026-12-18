@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SquadPayload } from "@/lib/types";
+import { LogoMark } from "./Graphics";
 import "./Screens.css";
 
 const BURST_POINTS =
@@ -9,7 +10,10 @@ const TWINKLE_PATH = "M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0
 export function SharedLink({ squad }: { squad: SquadPayload }) {
   return (
     <main className="shared-screen">
-      <span className="shared-logo">Squad Wrapped</span>
+      <span className="shared-logo">
+        <LogoMark className="logo-mark" />
+        Squad Wrapped
+      </span>
       <span className="shared-deco shared-deco-pink" aria-hidden="true" />
       <span className="shared-deco shared-deco-lime" aria-hidden="true" />
       <div className="shared-deco shared-deco-zig" aria-hidden="true">
@@ -92,7 +96,10 @@ const LOST_ZIG_DESKTOP =
 export function BrokenLink() {
   return (
     <main className="lost-screen">
-      <span className="lost-logo">Squad Wrapped</span>
+      <span className="lost-logo">
+        <LogoMark className="logo-mark" />
+        Squad Wrapped
+      </span>
       <span className="lost-deco lost-deco-pink" aria-hidden="true" />
       <span className="lost-deco lost-deco-red" aria-hidden="true" />
       <svg className="lost-deco lost-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
@@ -183,6 +190,7 @@ export function CouldntWrap({
     <main className="oops-screen">
       <div className="oops-head">
         <Link href="/" className="oops-logo">
+          <LogoMark className="logo-mark" />
           Squad Wrapped
         </Link>
         <span className="oops-squad">{squadName}</span>

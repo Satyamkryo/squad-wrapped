@@ -1,6 +1,6 @@
 "use client";
 
-import { PrintBand } from "./Graphics";
+import { LogoMark, PrintBand } from "./Graphics";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import PrintPicker from "./PrintPicker";
@@ -97,6 +97,7 @@ export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreat
       {!onCreate && (
         <div className="card-topbar only-desktop-flex">
           <Link href="/" className="logo">
+            <LogoMark className="logo-mark" />
             Squad Wrapped
           </Link>
         </div>

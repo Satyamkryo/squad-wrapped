@@ -7,6 +7,7 @@ import { ApiError, wrapSquad } from "@/lib/api";
 import type { SquadPayload } from "@/lib/types";
 import { errorCopy } from "@/lib/errorCopy";
 import { CouldntWrap } from "./Screens";
+import { LogoMark } from "./Graphics";
 
 const LINES = [
   "counting commits made after 2 AM",
@@ -123,6 +124,7 @@ export default function Loading({ squadName, usernames }: { squadName: string; u
     <main className="screen wrapping">
       <div className="screen-head sw-down">
         <Link href="/" className="logo">
+          <LogoMark className="logo-mark" />
           Squad Wrapped
         </Link>
         <span className="screen-squad">{squadName}</span>

@@ -59,6 +59,11 @@
   width: 40px;
   height: 43px;
   transform: none;
+  flex: none;
+}
+.wordmark-text {
+  display: block;
+  line-height: 1;
 }
 .stage {
   display: contents;
@@ -965,6 +970,10 @@
 .wrapping .logo {
   flex-shrink: 0;
   font-size: 20px;
+}
+.wrapping .logo .logo-mark {
+  width: 26px;
+  height: 28px;
 }
 @media (max-width: 540px) {
   .wrapping .logo {

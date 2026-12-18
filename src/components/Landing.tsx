@@ -82,7 +82,7 @@ export default function Landing() {
       <header className="mast">
         <div className="wordmark">
           <LogoMark className="logo-mark" />
-          Squad Wrapped
+          <span className="wordmark-text">Squad Wrapped</span>
         </div>
         <nav>
           <button className="help" onClick={() => help.current?.showModal()}>
