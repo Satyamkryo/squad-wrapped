@@ -1,0 +1,146 @@
+.print-picker {
+  width: min(94vw, 960px);
+  max-width: none;
+  padding: 0;
+  max-height: 94dvh;
+  color: #121212;
+  background: white;
+  border: 3px solid;
+  border-radius: 20px;
+  box-shadow: 6px 7px #121212;
+  overscroll-behavior: contain;
+}
+.print-picker::backdrop {
+  background: #111128c9;
+}
+.print-grid {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  height: min(84dvh, 800px);
+}
+.print-panel {
+  grid-column: 2;
+  align-self: center;
+  padding: 32px;
+  min-width: 0;
+}
+.print-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.print-heading h2 {
+  font: 800 36px/1 var(--font-bricolage);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.print-heading .print-close {
+  border: 2px solid;
+  background: white;
+  border-radius: 50%;
+  color: #121212;
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+.print-panel label {
+  display: block;
+  font-weight: 750;
+  margin: 30px 0 8px;
+}
+.print-panel select {
+  border: 2px solid #121212;
+  border-radius: 10px;
+  width: 100%;
+  font: inherit;
+  background: white;
+  color: inherit;
+  padding: 12px;
+}
+.print-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+.print-controls button {
+  flex: 1;
+  background: #121212;
+  color: #e2f21c;
+  box-shadow: 3px 4px #ff3b2f;
+  font-weight: 800;
+  font-size: 16px;
+  border: 2px solid #121212;
+  border-radius: 10px;
+  padding: 13px 4px;
+  cursor: pointer;
+}
+.print-controls button:hover {
+  background: #3a36f2;
+  color: white;
+}
+.print-controls button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.print-status {
+  font-size: 14px;
+  color: #4d4c56;
+  margin-top: 16px;
+  min-height: 20px;
+}
+.print-preview {
+  grid-area: 1/1;
+  overflow: auto;
+  padding: 24px;
+  background: #282736;
+  display: flex;
+  flex-direction: column;
+}
+.print-preview canvas {
+  margin: auto;
+  width: 100%;
+  height: auto;
+  flex: none;
+  box-shadow: 0 5px 14px #0003;
+}
+@media (max-width: 760px) {
+  .print-grid {
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(220px, 1fr);
+    height: 90dvh;
+  }
+  .print-panel {
+    grid-area: 1/1;
+    padding: 16px;
+  }
+  .print-heading h2 {
+    font-size: 26px;
+  }
+  .print-panel label {
+    margin: 8px 0 5px;
+    font-size: 14px;
+  }
+  .print-controls {
+    margin-top: 12px;
+  }
+  .print-controls button {
+    font-size: 14px;
+    padding: 10px 3px;
+  }
+  .print-status {
+    margin-top: 9px;
+    min-height: 16px;
+    font-size: 13px;
+  }
+  .print-preview {
+    grid-area: 2/1;
+    padding: 12px;
+  }
+  .print-preview canvas {
+    max-width: 465px;
+  }
+}

@@ -30,8 +30,8 @@ Browser ──► Next.js on Vercel
 | `/wrap?squad=…&u=…` | Loading screen — calls `POST /wrap`, shows live progress, then redirects to the story |
 | `/s/<slug>` | Shared-link entry ("… got wrapped") or "Nothing to unwrap here" for bad links |
 | `/s/<slug>/story` | Animated story: intro slide + one award slide per person (tap / swipe / arrow keys) |
-| `/s/<slug>/card` | Squad card — Share link, Download PNG, watch story again |
-| `/s/<slug>/opengraph-image` | 1200×630 PNG generated on the server (`next/og`), used for OG/Twitter previews and the download button |
+| `/s/<slug>/card` | Squad card — share a link, export the full squad poster or a 1080×1350 member PNG, replay the story |
+| `/s/<slug>/opengraph-image` | 1200×630 PNG generated on the server (`next/og`), used for OG/Twitter previews. The browser renders the downloadable cards. |
 
 ### Backend endpoints (`wrap` edge function)
 

@@ -16,7 +16,7 @@ const LINES = [
   "putting the finishing tape on the card",
 ];
 
-const PALETTE = ["#0B1B66", "#0B1B66", "#DDE2FF", "#FFFFFF", "#FFD23F", "#FF4B2B", "#7FE3B8"];
+const PALETTE = ["#121212", "#3A36F2", "#FF9ED8", "#23B25A", "#FF3B2F", "#E2F21C"];
 
 function makeLoadingCells(count: number) {
   const out: { color: string; delay: string }[] = [];
@@ -26,8 +26,7 @@ function makeLoadingCells(count: number) {
   }
   return out;
 }
-const CELLS_MOBILE = makeLoadingCells(77);
-const CELLS_DESKTOP = makeLoadingCells(364);
+const CELLS = makeLoadingCells(24);
 
 type Status = "pending" | "reading" | "done";
 
@@ -216,7 +215,7 @@ export default function Loading({ squadName, usernames }: { squadName: string; u
   }
 
   return (
-    <main className="screen">
+    <main className="screen wrapping">
       <div className="screen-head sw-down">
         <Link href="/" className="logo">
           Squad Wrapped
@@ -225,21 +224,11 @@ export default function Loading({ squadName, usernames }: { squadName: string; u
       </div>
 
       <div className="screen-center" style={{ gap: 28 }}>
-        <div className="only-mobile-flex">
-          <div className="loading-cells" aria-hidden="true">
-            {CELLS_MOBILE.map((c, i) => (
-              <span key={i} style={{ background: c.color, animationDelay: c.delay }} />
-            ))}
-          </div>
+        <div className="loading-cells" aria-hidden="true">
+          {CELLS.map((c, i) => (
+            <span key={i} style={{ background: c.color, animationDelay: c.delay }} />
+          ))}
         </div>
-        <div className="only-desktop">
-          <div className="loading-cells" aria-hidden="true">
-            {CELLS_DESKTOP.map((c, i) => (
-              <span key={i} style={{ background: c.color, animationDelay: c.delay }} />
-            ))}
-          </div>
-        </div>
-
         <div className="loading-title-wrap sw-up" style={{ animationDelay: ".3s" }}>
           <h1 className="screen-title">Wrapping your squad</h1>
           <p className="loading-line" aria-live="polite">

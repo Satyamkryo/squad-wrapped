@@ -1,10 +1,14 @@
 "use client";
 
+import { PrintBand } from "./Graphics";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import type { MemberResult, SquadPayload } from "@/lib/types";
+import PrintPicker from "./PrintPicker";
+import { ranked } from "@/lib/shareLayout";
+import type { SquadPayload } from "@/lib/types";
 
-const CONFETTI_PALETTE = ["#FFD23F", "#FF4B2B", "#7FE3B8", "#FFFFFF", "#FFB3A3"];
+const STICKERS = ["#E2F21C", "#60DF96", "#FF9ED8", "#FF685E"];
+const CONFETTI_PALETTE = ["#E2F21C", "#FF3B2F", "#60DF96", "#FFFFFF", "#FF9ED8"];
 
 function seeded(n: number): number {
   return Math.abs(Math.sin(n) * 43758.5453) % 1;
@@ -16,21 +20,11 @@ function splitTitle(name: string): [string, string | null] {
   return [words.slice(0, -1).join(" "), words[words.length - 1]];
 }
 
-function sortByRank(members: MemberResult[]): MemberResult[] {
-  return [...members].sort((a, b) => {
-    const ra = a.rank ?? 99;
-    const rb = b.rank ?? 99;
-    if (ra !== rb) return ra - rb;
-    return b.contributions - a.contributions;
-  });
-}
-
-export default function Card({ squad }: { squad: SquadPayload }) {
+export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreate?: () => void }) {
   const [toast, setToast] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const [narrating, setNarrating] = useState(false);
   const narratorRef = useRef<HTMLAudioElement | null>(null);
-  const members = useMemo(() => sortByRank(squad.members), [squad.members]);
+  const members = useMemo(() => ranked(squad.members), [squad.members]);
   const [line1, line2] = splitTitle(squad.squadName);
 
   const confetti = useMemo(
@@ -88,50 +82,30 @@ export default function Card({ squad }: { squad: SquadPayload }) {
     }
   }
 
-  async function download() {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const res = await fetch(`/s/${squad.slug}/opengraph-image`);
-      if (!res.ok) throw new Error("failed");
-      const blob = await res.blob();
-      const objUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = objUrl;
-      a.download = `squad-wrapped-${squad.slug}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
-      flash("Card image saved!");
-    } catch {
-      window.open(`/s/${squad.slug}/opengraph-image`, "_blank", "noopener,noreferrer");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   return (
     <main className="card-page">
       <div className="confetti-wrap" aria-hidden="true">
         {confetti.map((p, i) => (
-          <span key={i} className={p.cls} style={{ left: p.left, width: p.w, height: p.h, background: p.color, animationDelay: p.delay }} />
+          <span
+            key={i}
+            className={p.cls}
+            style={{ left: p.left, width: p.w, height: p.h, background: p.color, animationDelay: p.delay }}
+          />
         ))}
       </div>
 
-      <div className="card-topbar only-desktop-flex">
-        <Link href="/" className="logo">
-          Squad Wrapped
-        </Link>
-      </div>
+      {!onCreate && (
+        <div className="card-topbar only-desktop-flex">
+          <Link href="/" className="logo">
+            Squad Wrapped
+          </Link>
+        </div>
+      )}
 
       <div className="card-layout">
         <div style={{ position: "relative" }}>
-          <svg className="card-string" viewBox="0 0 120 70" aria-hidden="true">
-            <path className="sw-string" d="M60 70 C 60 40, 20 30, 40 0" fill="none" stroke="#FF4B2B" strokeWidth="4" strokeLinecap="round" />
-          </svg>
           <div className="card-tag">
-            <span className="card-tag-hole" aria-hidden="true" />
+            <PrintBand />
             <div>
               <h1 className="card-title">
                 <span>{line1}</span>
@@ -145,22 +119,34 @@ export default function Card({ squad }: { squad: SquadPayload }) {
             <div className="card-members">
               {members.map((m, i) => (
                 <div key={m.username} className="card-row" style={{ animationDelay: `${0.7 + i * 0.12}s` }}>
-                  <span className="card-avatar sw-chip" style={{ background: m.colors.paper, animationDelay: `${0.85 + i * 0.12}s` }}>
+                  <span
+                    className="card-avatar sw-chip"
+                    style={{ background: STICKERS[i % STICKERS.length], animationDelay: `${0.85 + i * 0.12}s` }}
+                  >
                     {m.username[0]?.toUpperCase()}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={m.avatarUrl}
-                      alt=""
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      style={{ position: "absolute", inset: 0, borderRadius: "50%" }}
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
+                    {m.avatarUrl && (
+                      <img
+                        src={m.avatarUrl}
+                        alt=""
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        style={{ position: "absolute", inset: 0, borderRadius: "50%" }}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    )}
                   </span>
                   <span className="card-handle">{m.username}</span>
-                  <span className="card-sticker" style={{ background: m.colors.paper, color: m.colors.ink, transform: `rotate(${i % 2 ? 2 : -3}deg)` }}>
+                  <span
+                    className="card-sticker"
+                    style={{
+                      background: STICKERS[i % STICKERS.length],
+                      color: "#121212",
+                      transform: `rotate(${i % 2 ? 2 : -3}deg)`,
+                    }}
+                  >
                     {m.award}
                   </span>
                 </div>
@@ -172,28 +158,46 @@ export default function Card({ squad }: { squad: SquadPayload }) {
         </div>
 
         <div className="card-actions">
-          <button type="button" className="btn-yellow sw-press" onClick={() => void share()}>
-            <span className="sw-shine" aria-hidden="true" />
-            <span>Share squad link</span>
-          </button>
-          <button type="button" className="btn-outline sw-up" style={{ animationDelay: "1.65s" }} onClick={() => void download()} disabled={busy}>
-            {busy ? "Preparing image…" : "Download card image"}
-          </button>
-          <button type="button" className="btn-outline sw-up" style={{ animationDelay: "1.7s" }} onClick={toggleNarrator} aria-pressed={narrating}>
-            {narrating ? "❚❚ Pause narrator" : "▶ Play narrator"}
-          </button>
-          <audio ref={narratorRef} src="/audio/narrator.mp3" preload="none" onEnded={() => setNarrating(false)} />
-          <Link href={`/s/${squad.slug}/story`} className="btn-ghost sw-up" style={{ animationDelay: "1.75s" }}>
-            Watch the story again
-          </Link>
-          <div className="card-qr only-desktop-flex" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/api/qr?slug=${squad.slug}`} alt="" width={84} height={84} loading="lazy" />
-            <span>Scan to open on your phone</span>
-          </div>
-          <p className="card-credit sw-up" style={{ animationDelay: "1.85s" }}>
-            Narrator voice, story jingle, poster art &amp; QR by <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">Shelled AI</a>
-          </p>
+          {onCreate ? (
+            <>
+              <button className="btn-yellow" onClick={onCreate}>
+                Wrap my own squad →
+              </button>
+              <PrintPicker squad={squad} members={members} />
+            </>
+          ) : (
+            <>
+              <button type="button" className="btn-yellow sw-press" onClick={() => void share()}>
+                <span className="sw-shine" aria-hidden="true" />
+                <span>Share squad link</span>
+              </button>
+              <PrintPicker squad={squad} members={members} />
+              <button
+                type="button"
+                className="btn-outline sw-up"
+                style={{ animationDelay: "1.7s" }}
+                onClick={toggleNarrator}
+                aria-pressed={narrating}
+              >
+                {narrating ? "❚❚ Pause narrator" : "▶ Play narrator"}
+              </button>
+              <audio ref={narratorRef} src="/audio/narrator.mp3" preload="none" onEnded={() => setNarrating(false)} />
+              <Link href={`/s/${squad.slug}/story`} className="btn-ghost sw-up" style={{ animationDelay: "1.75s" }}>
+                Watch the story again
+              </Link>
+              <div className="card-qr only-desktop-flex" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/api/qr?slug=${squad.slug}`} alt="" width={84} height={84} loading="lazy" />
+                <span>Scan to open on your phone</span>
+              </div>
+              <p className="card-credit sw-up" style={{ animationDelay: "1.85s" }}>
+                Narrator voice, story jingle, poster art &amp; QR by{" "}
+                <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">
+                  Shelled AI
+                </a>
+              </p>
+            </>
+          )}
         </div>
       </div>
 

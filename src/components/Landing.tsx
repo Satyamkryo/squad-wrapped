@@ -3,27 +3,30 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { checkUsername } from "@/lib/api";
-import { Cells, makeCells } from "./Cells";
+import { Gift, Burst, Zigzag } from "./Graphics";
+import Parade from "./Parade";
+import Card from "./Card";
+import Story from "./Story";
+import { example } from "./example";
 
-const CHIP_COLORS = ["#FFD23F", "#7FE3B8", "#FFB3A3", "#B3F0D4", "#FFE38A", "#DDE2FF", "#FF9A85", "#C9CFF2"];
+const CHIP_COLORS = ["#E2F21C", "#66DA8C", "#FF9ED8", "#BDBBFF", "#FFE38A", "#FF947E"];
 const MAX_USERS = 8;
 const USERNAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/;
-
-const LEVELS = ["#1A33D1", "#1A33D1", "#3B57FF", "#3B57FF", "#6F84FF", "#FFD23F", "#FFFFFF"];
-const MOBILE_CELLS = makeCells(135, LEVELS, { seed: 3.7, cols: 15, twEvery: 6, twStart: 0.05, baseDelay: 0.022 });
-const DESKTOP_CELLS = makeCells(396, LEVELS, { seed: 3.7, cols: 18, twEvery: 6, twStart: 0.05, baseDelay: 0.02 });
 
 function cleanUsername(raw: string): string {
   return raw.trim().toLowerCase().replace(/^@/, "");
 }
 
 export default function Landing() {
+  const help = useRef<HTMLDialogElement>(null);
+  const preview = useRef<HTMLDialogElement>(null);
+  const [demo, setDemo] = useState<"story" | "card" | null>(null);
   const router = useRouter();
   const [squadName, setSquadName] = useState("");
   const [usernames, setUsernames] = useState<string[]>([]);
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [shakeKey, setShakeKey] = useState(0);
+
   const [checking, setChecking] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -33,17 +36,14 @@ export default function Landing() {
     if (!u) return;
     if (!USERNAME_RE.test(u) || u.includes("--")) {
       setError(`"${input.trim().slice(0, 40)}" isn't a valid GitHub username. Use letters, numbers and single hyphens.`);
-      setShakeKey((k) => k + 1);
       return;
     }
     if (usernames.includes(u)) {
       setError(`${u} is already in the squad.`);
-      setShakeKey((k) => k + 1);
       return;
     }
     if (usernames.length >= MAX_USERS) {
       setError("Squad's full — 8 usernames is the max.");
-      setShakeKey((k) => k + 1);
       return;
     }
     setChecking(true);
@@ -52,12 +52,12 @@ export default function Landing() {
     setChecking(false);
     if (!res.exists) {
       setError(`No GitHub account called ${u}. Check the spelling.`);
-      setShakeKey((k) => k + 1);
       inputRef.current?.focus();
       return;
     }
     setUsernames((prev) => [...prev, res.username?.toLowerCase() || u]);
     setInput("");
+    inputRef.current?.focus();
     setError(null);
   }
 
@@ -68,6 +68,8 @@ export default function Landing() {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (checking) return;
+    if (input.trim()) return void addUser();
     if (usernames.length < 2) return;
     const name = squadName.trim() || "Our Squad";
     const qs = new URLSearchParams({ squad: name });
@@ -76,152 +78,231 @@ export default function Landing() {
   }
 
   return (
-    <main className="landing">
-      <div className="landing-art" aria-hidden="true">
-        <div className="only-mobile-flex">
-          <Cells cells={MOBILE_CELLS} className="landing-cells" />
+    <div className="landing">
+      <header className="mast">
+        <div className="wordmark">
+          <Gift />
+          Squad Wrapped
         </div>
-        <div className="only-desktop">
-          <Cells cells={DESKTOP_CELLS} className="landing-cells" />
-        </div>
-        <div className="landing-ribv" />
-        <div className="landing-ribh" />
-        <div className="landing-tag">
-          <span className="landing-tag-hole" />
-          <span className="landing-tag-text">
-            Squad
-            <br />
-            Wrapped
-          </span>
-        </div>
-      </div>
-
-      <div className="landing-body">
-        <div className="landing-inner">
-          <div className="landing-head sw-up" style={{ animationDelay: ".3s" }}>
-            <h1 className="landing-title">Unwrap your dev squad&apos;s 2026 on GitHub.</h1>
-            <div className="landing-badges" aria-hidden="true">
-              <span className="badge badge-a sw-chip" style={{ animationDelay: ".9s" }}>
-                <i />
-                Night Owl
-              </span>
-              <span className="badge badge-b sw-chip" style={{ animationDelay: "1s" }}>
-                <i />
-                Bug Slayer
-              </span>
-              <span className="badge badge-c sw-chip" style={{ animationDelay: "1.1s" }}>
-                <i />
-                Commit Machine
-              </span>
-            </div>
+        <nav>
+          <button className="help" onClick={() => help.current?.showModal()}>
+            <span>How it works</span>
+            <b aria-hidden="true">?</b>
+          </button>
+          <button
+            className="demo"
+            onClick={() => {
+              setDemo("story");
+              preview.current?.showModal();
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 2Q3 0 5 1L14 7Q15 8 14 9L5 15Q3 16 3 14Z" fill="currentColor" />
+            </svg>
+            <span>See a demo</span>
+          </button>
+        </nav>
+      </header>
+      <main className="stage">
+        <section className="pitch">
+          <div className="poster-art" aria-hidden="true">
+            <Burst />
+            <Zigzag />
+            <i />
           </div>
-
-          <form className="landing-form" onSubmit={submit} noValidate>
-            <div className="field sw-up" style={{ animationDelay: ".5s" }}>
+          <div className="pitch-copy sw-up">
+            <h1>
+              Your squad,
+              <br />
+              <em>wrapped.</em>
+            </h1>
+            <p>
+              Unwrap your squad’s <strong>2026 on GitHub</strong> with personal awards and a shareable story.
+            </p>
+            <Parade />
+          </div>
+        </section>
+        <form className="builder sw-up" onSubmit={submit} noValidate>
+          <h2>Build your squad</h2>
+          <div className="prizes" aria-label="Example awards">
+            <span>Night Owl</span>
+            <span>The Reviewer</span>
+            <span>Streak Lord</span>
+          </div>
+          <div className="field">
+            <div className="field-row">
               <label className="field-label" htmlFor="squad">
                 Squad name
               </label>
+              <small>Optional</small>
+            </div>
+            <input
+              id="squad"
+              className="text-input"
+              value={squadName}
+              onChange={(e) => setSquadName(e.target.value)}
+              placeholder="The Merge Conflicts"
+              maxLength={40}
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </div>
+
+          <div className="field">
+            <div className="field-row">
+              <label className="field-label" htmlFor="user">
+                GitHub username
+              </label>
+            </div>
+
+            {usernames.length > 0 && (
+              <div className="chips">
+                {usernames.map((u, i) => (
+                  <span
+                    key={u}
+                    className="user-chip sw-chip"
+                    style={{ background: CHIP_COLORS[i % CHIP_COLORS.length], animationDelay: `${0.05 + i * 0.04}s` }}
+                  >
+                    <span>@{u}</span>
+                    <button type="button" aria-label={`Remove ${u}`} onClick={() => removeUser(u)}>
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="user-input-row">
+              <span className="at" aria-hidden="true">
+                @
+              </span>
               <input
-                id="squad"
-                className="text-input"
-                value={squadName}
-                onChange={(e) => setSquadName(e.target.value)}
-                placeholder="The Merge Conflicts"
-                maxLength={40}
+                readOnly={checking}
+                ref={inputRef}
+                id="user"
+                className={`text-input${error ? " sw-shake" : ""}`}
+                value={input}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  if (error) setError(null);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    void addUser();
+                  }
+                }}
+                placeholder="username"
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? "user-err" : undefined}
                 autoComplete="off"
+                autoCapitalize="none"
                 spellCheck={false}
+                disabled={usernames.length >= MAX_USERS}
               />
+              <button
+                type="button"
+                className="btn-add"
+                onClick={() => void addUser()}
+                disabled={checking || !input.trim() || usernames.length >= MAX_USERS}
+              >
+                {checking ? "…" : "+ Add"}
+              </button>
             </div>
-
-            <div className="field sw-up" style={{ animationDelay: ".65s" }}>
-              <div className="field-row">
-                <label className="field-label" htmlFor="user">
-                  GitHub usernames
-                </label>
-                <span className="field-count" aria-live="polite">
-                  {usernames.length} of {MAX_USERS} added
-                </span>
-              </div>
-
-              {usernames.length > 0 && (
-                <div className="chips">
-                  {usernames.map((u, i) => (
-                    <span
-                      key={u}
-                      className="user-chip sw-chip"
-                      style={{ background: CHIP_COLORS[i % CHIP_COLORS.length], animationDelay: `${0.05 + i * 0.04}s` }}
-                    >
-                      {u}
-                      <button type="button" aria-label={`Remove ${u}`} onClick={() => removeUser(u)}>
-                        ×
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <div className="user-input-row">
-                <input
-                  key={shakeKey}
-                  ref={inputRef}
-                  id="user"
-                  className={`text-input${error ? " sw-shake" : ""}`}
-                  value={input}
-                  onChange={(e) => {
-                    setInput(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      void addUser();
-                    }
-                  }}
-                  placeholder="torvalds"
-                  aria-invalid={error ? true : undefined}
-                  aria-describedby={error ? "user-err" : undefined}
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  disabled={usernames.length >= MAX_USERS}
-                />
-                <button
-                  type="button"
-                  className="btn-add"
-                  onClick={() => void addUser()}
-                  disabled={checking || !input.trim() || usernames.length >= MAX_USERS}
-                >
-                  {checking ? "…" : "Add"}
-                </button>
-              </div>
-              {error && (
-                <p id="user-err" className="err-text" role="alert">
-                  {error}
-                </p>
-              )}
-            </div>
-          </form>
-
-          <div className="landing-cta sw-up" style={{ animationDelay: ".85s" }}>
-            <button type="submit" className="btn-primary sw-press" onClick={submit} disabled={usernames.length < 2}>
-              <span className="sw-shine" aria-hidden="true" />
-              <span>Wrap my squad</span>
-            </button>
-            {usernames.length < 2 && (
-              <p className="landing-hint">
-                {usernames.length === 0 ? "Add at least 2 GitHub usernames to get started." : "Add 1 more username to wrap your squad."}
+            <span className="field-count" aria-live="polite">
+              {usernames.length} of {MAX_USERS} added
+            </span>
+            {error && (
+              <p id="user-err" className="err-text" role="alert">
+                {error}
               </p>
             )}
-            <p className="landing-credit">
-              <img src="/img/shelled-hero.webp" alt="" width={28} height={28} />
-              Narrator voice, story jingle, poster art &amp; QR by{" "}
-              <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">
-                Shelled AI
-              </a>
-            </p>
           </div>
-        </div>
-      </div>
-    </main>
+          <div className="ticket">
+            <button type="submit" className="wrap-button" disabled={usernames.length < 2 || checking || !!input.trim()}>
+              Wrap my squad
+              <svg
+                width="25"
+                height="24"
+                viewBox="0 0 25 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 12H22M14 4L22 12L14 20" />
+              </svg>
+            </button>
+            <div className="privacy" aria-live="polite">
+              {usernames.length < 2 ? (
+                "Add at least 2 GitHub usernames to get started."
+              ) : input.trim() ? (
+                "Press Enter or + Add to include this username."
+              ) : (
+                <>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="11" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+                  </svg>
+                  No sign-in required
+                </>
+              )}
+            </div>
+          </div>
+        </form>
+      </main>
+      <footer>
+        <span>
+          Voice, music, poster &amp; QR by{" "}
+          <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">
+            Shelled AI
+          </a>
+        </span>
+      </footer>
+      <dialog ref={help} className="guide" aria-labelledby="guide-title">
+        <button aria-label="Close" className="close" onClick={() => help.current?.close()}>
+          ×
+        </button>
+        <h2 id="guide-title">How it works</h2>
+        <ol>
+          <li>
+            <strong>Pick your people.</strong> Add 2–8 GitHub usernames, one at a time. Give your squad a name if you like.
+          </li>
+          <li>
+            <strong>Unwrap 2026.</strong> We use GitHub activity to give each person an award. Swipe or use the arrows to move through the
+            story.
+          </li>
+          <li>
+            <strong>Keep the card.</strong> Download the image or share the link. Anyone with the link can see your squad’s wrap.
+          </li>
+        </ol>
+        <button
+          className="wrap-button"
+          onClick={() => {
+            help.current?.close();
+            inputRef.current?.focus();
+          }}
+        >
+          Build my squad →
+        </button>
+      </dialog>
+      <dialog ref={preview} className="preview" aria-label="Sample squad story" onClose={() => setDemo(null)}>
+        <button aria-label="Close demo" className="close" onClick={() => preview.current?.close()}>
+          ×
+        </button>
+        {demo === "story" && <Story squad={example} onFinish={() => setDemo("card")} />}
+        {demo === "card" && (
+          <Card
+            squad={example}
+            onCreate={() => {
+              preview.current?.close();
+              inputRef.current?.focus();
+            }}
+          />
+        )}
+      </dialog>
+    </div>
   );
 }
