@@ -627,93 +627,6 @@ button {
   padding: 4px 9px;
 }
 
-/* gift box art */
-.gift-art {
-  position: relative;
-  width: 236px;
-  height: 248px;
-  flex: none;
-}
-.gift-bow {
-  position: absolute;
-  left: 58px;
-  top: 0;
-  width: 120px;
-  height: 60px;
-}
-.gift-body {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 52px;
-  bottom: 0;
-  background: var(--yellow);
-  border-radius: 14px;
-  overflow: hidden;
-  padding: 10px;
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 4px;
-  align-content: start;
-}
-.gift-body span {
-  aspect-ratio: 1 / 1;
-  border-radius: 3px;
-}
-.gift-ribv {
-  position: absolute;
-  top: 52px;
-  bottom: 0;
-  left: 104px;
-  width: 28px;
-  background: var(--red);
-}
-.gift-ribh {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 130px;
-  height: 28px;
-  background: var(--red);
-}
-.gift-bow {
-  animation: sw-bob 2.8s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-@keyframes sw-bob {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(4deg);
-  }
-}
-.spark {
-  position: absolute;
-  animation: sw-spark 2.2s ease-in-out infinite;
-}
-@keyframes sw-spark {
-  0%,
-  100% {
-    transform: scale(0.7) rotate(0);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.1) rotate(30deg);
-    opacity: 1;
-  }
-}
-.gift-stage {
-  position: relative;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 26px;
-  width: 100%;
-}
 @keyframes sw-tw {
   0%,
   100% {
@@ -1647,9 +1560,6 @@ button {
     max-width: 520px;
     font-size: 16px;
   }
-  .gift-art {
-    transform: scale(1.25);
-  }
   .broken-art,
   .sleep-art {
     transform: scale(1.35);
@@ -1829,8 +1739,6 @@ button {
   .sw-caret,
   .sw-dot,
   .sw-glint,
-  .gift-bow,
-  .spark,
   .broken-lid,
   .broken-box,
   .broken-bit,

@@ -1,76 +1,81 @@
 import Link from "next/link";
 import type { SquadPayload } from "@/lib/types";
+import "./Screens.css";
 
-const GIFT_LEVELS = ["#FFC400", "#FFC400", "#FFE38A", "#FFE38A", "#2140F2", "#FFFFFF"];
-
-function seeded(n: number): number {
-  return Math.abs(Math.sin(n) * 43758.5453) % 1;
-}
-
-function GiftArt() {
-  const cells = Array.from({ length: 72 }, (_, i) => {
-    const h = seeded(i * 78.233 + 5.1);
-    const tw = i % 5 === 1;
-    return {
-      color: GIFT_LEVELS[Math.floor(h * GIFT_LEVELS.length)],
-      tw,
-      delay: tw ? `${(1 + (i % 9) * 0.25).toFixed(2)}s` : "0s",
-    };
-  });
-  const sparks = [
-    { left: 44, top: 20, size: 22, color: "#FFD23F", delay: "0s" },
-    { left: 300, top: 40, size: 18, color: "#FFFFFF", delay: ".5s" },
-    { left: 28, top: 170, size: 16, color: "#7FE3B8", delay: "1s" },
-    { left: 316, top: 190, size: 24, color: "#FFD23F", delay: "1.4s" },
-    { left: 96, top: 250, size: 14, color: "#FFFFFF", delay: ".8s" },
-    { left: 262, top: 0, size: 14, color: "#FFB3A3", delay: "1.7s" },
-  ];
-  return (
-    <div className="gift-stage" aria-hidden="true">
-      {sparks.map((k, i) => (
-        <svg key={i} className="spark" viewBox="0 0 20 20" style={{ left: k.left, top: k.top, width: k.size, height: k.size, animationDelay: k.delay }}>
-          <path d="M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z" fill={k.color} />
-        </svg>
-      ))}
-      <div className="gift-art">
-        <svg className="gift-bow" viewBox="0 0 120 60">
-          <path d="M60 56 C 30 56, 6 40, 14 18 C 22 0, 48 20, 60 56 Z" fill="#FF4B2B" />
-          <path d="M60 56 C 90 56, 114 40, 106 18 C 98 0, 72 20, 60 56 Z" fill="#FF4B2B" />
-        </svg>
-        <div className="gift-body">
-          {cells.map((c, i) => (
-            <span key={i} className={c.tw ? "sw-celltw" : ""} style={{ background: c.color, animationDelay: c.delay }} />
-          ))}
-        </div>
-        <div className="gift-ribv" />
-        <div className="gift-ribh" />
-      </div>
-    </div>
-  );
-}
+const BURST_POINTS =
+  "50.0,0.0 56.9,19.8 71.7,5.0 69.3,25.8 89.1,18.8 77.9,36.5 98.7,38.9 81.0,50.0 98.7,61.1 77.9,63.5 89.1,81.2 69.3,74.2 71.7,95.0 56.9,80.2 50.0,100.0 43.1,80.2 28.3,95.0 30.7,74.2 10.9,81.2 22.1,63.5 1.3,61.1 19.0,50.0 1.3,38.9 22.1,36.5 10.9,18.8 30.7,25.8 28.3,5.0 43.1,19.8";
+const TWINKLE_PATH = "M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0 20 C13 19 19 13 20 0 Z";
 
 export function SharedLink({ squad }: { squad: SquadPayload }) {
   return (
-    <main className="screen">
-      <div className="screen-head">
-        <Link href="/" className="logo">
-          Squad Wrapped
-        </Link>
+    <main className="shared-screen">
+      <span className="shared-logo">Squad Wrapped</span>
+      <span className="shared-deco shared-deco-pink" aria-hidden="true" />
+      <span className="shared-deco shared-deco-lime" aria-hidden="true" />
+      <div className="shared-deco shared-deco-zig" aria-hidden="true">
+        <svg viewBox="0 0 240 34">
+          <polyline
+            points="8.0,24.5 25.2,9.5 42.5,24.5 59.7,9.5 76.9,24.5 94.2,9.5 111.4,24.5 128.6,9.5 145.8,24.5 163.1,9.5 180.3,24.5 197.5,9.5 214.8,24.5 232.0,9.5"
+            fill="none"
+            stroke="#E2F21C"
+            strokeWidth="3"
+            strokeLinejoin="miter"
+          />
+        </svg>
       </div>
-      <div className="screen-center">
-        <GiftArt />
-        <div className="sw-up" style={{ animationDelay: ".7s" }}>
-          <h1 className="screen-title display">{squad.squadName} got wrapped</h1>
+      <svg className="shared-deco shared-deco-burst bh-spin" aria-hidden="true" viewBox="0 0 100 100">
+        <polygon points={BURST_POINTS} fill="#FFFFFF" />
+      </svg>
+      <div className="shared-body">
+        <div className="shared-art" aria-hidden="true">
+          <span className="bh-grow shared-sq-pink" style={{ animationDelay: ".05s" }} />
+          <span className="bh-grow shared-sq-lime" style={{ animationDelay: ".1s" }} />
+          <svg className="bh-spin shared-burst" viewBox="0 0 100 100">
+            <polygon points={BURST_POINTS} fill="#FFFFFF" />
+          </svg>
+          <span className="bh-grow shared-half" style={{ animationDelay: ".3s" }} />
+          <span className="bh-grow shared-tilt" style={{ animationDelay: ".4s" }} />
+          <div className="shared-zig">
+            <svg viewBox="0 0 116 22">
+              <polyline
+                points="8.0,15.8 24.7,6.2 41.3,15.8 58.0,6.2 74.7,15.8 91.3,6.2 108.0,15.8"
+                fill="none"
+                stroke="#E2F21C"
+                strokeWidth="3"
+                strokeLinejoin="miter"
+              />
+            </svg>
+          </div>
+          <svg className="bh-tw shared-star" viewBox="0 0 40 40" style={{ animationDelay: ".2s" }}>
+            <path d={TWINKLE_PATH} fill="#FFFFFF" />
+          </svg>
+          <div className="bh-bob shared-gift-wrap">
+            <div className="bh-pop shared-gift" style={{ animationDelay: ".5s" }}>
+              <div className="shared-gift-top">
+                <span className="shared-ear shared-ear-l" />
+                <span className="shared-ear shared-ear-r" />
+                <span className="shared-lid">
+                  <span className="shared-lid-rib" />
+                </span>
+              </div>
+              <div className="shared-gift-box">
+                <span className="shared-box-rib" />
+                <span className="shared-box-band" />
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="screen-actions sw-up" style={{ animationDelay: ".95s" }}>
-        <Link href={`/s/${squad.slug}/story`} className="btn-yellow sw-press">
-          <span className="sw-shine" aria-hidden="true" />
-          <span>Unwrap the story</span>
-        </Link>
-        <Link href="/" className="btn-outline">
-          Wrap your own squad
-        </Link>
+        <h1 className="bh-up shared-title" style={{ animationDelay: ".7s" }}>
+          {squad.squadName} got wrapped
+        </h1>
+        <div className="bh-up shared-actions" style={{ animationDelay: ".95s" }}>
+          <Link href={`/s/${squad.slug}/story`} className="bh-press shared-btn shared-btn-lime">
+            Unwrap the story
+          </Link>
+          <Link href="/" className="shared-btn shared-btn-white">
+            Wrap your own squad
+          </Link>
+        </div>
       </div>
     </main>
   );
