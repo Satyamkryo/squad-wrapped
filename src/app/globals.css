@@ -259,19 +259,24 @@ button {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-bricolage), "Arial Black", sans-serif;
   font-weight: 800;
   letter-spacing: -0.02em;
-  font-size: 15px;
+  font-size: 18px;
   color: inherit;
   text-decoration: none;
   line-height: 1;
 }
 .logo .logo-mark {
-  width: 22px;
-  height: 24px;
+  width: 30px;
+  height: 32px;
   flex: none;
+}
+.logo-text {
+  display: block;
+  line-height: 1;
+  transform: translateY(0.08em);
 }
 .screen-squad {
   font-size: 14px;
@@ -1225,11 +1230,11 @@ button {
     height: 44px;
   }
   .logo {
-    font-size: 18px;
+    font-size: 24px;
   }
   .logo .logo-mark {
-    width: 24px;
-    height: 26px;
+    width: 40px;
+    height: 43px;
   }
   .screen-squad {
     font-size: 16px;
@@ -2039,13 +2044,6 @@ body:has(dialog[open]) {
   --ink-2: #454451;
   --blue: #304fff;
   --yellow: #ffdc36;
-}
-.logo {
-  font:
-    800 18px/1 var(--font-bricolage),
-    "Arial Black",
-    sans-serif;
-  letter-spacing: -0.02em;
 }
 .story-intro-content,
 .award-slide {

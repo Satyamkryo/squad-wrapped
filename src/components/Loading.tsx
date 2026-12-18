@@ -125,7 +125,7 @@ export default function Loading({ squadName, usernames }: { squadName: string; u
       <div className="screen-head sw-down">
         <Link href="/" className="logo">
           <LogoMark className="logo-mark" />
-          Squad Wrapped
+          <span className="logo-text">Squad Wrapped</span>
         </Link>
         <span className="screen-squad">{squadName}</span>
       </div>

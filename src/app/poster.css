@@ -51,6 +51,7 @@
 }
 .wordmark {
   gap: 10px;
+  align-items: center;
   font-family: var(--font-bricolage), "Arial Black", sans-serif;
   font-size: 24px;
   font-weight: 800;
@@ -74,6 +75,7 @@
 .wordmark-text {
   display: block;
   line-height: 1;
+  transform: translateY(0.08em);
 }
 .stage {
   display: contents;
@@ -183,7 +185,7 @@
   aspect-ratio: 1;
   background: var(--grass);
   border-radius: 50%;
-  left: 95.45%;
+  left: 143.2%;
   top: -33.33%;
 }
 .poster-art .zigzag {
@@ -397,10 +399,6 @@
     font-size: 10px;
     padding: 6px;
     gap: 3px;
-  }
-  .wordmark .logo-mark {
-    width: 23px;
-    height: 25px;
   }
 }
 
@@ -988,16 +986,6 @@
 }
 .wrapping .logo {
   flex-shrink: 0;
-  font-size: 20px;
-}
-.wrapping .logo .logo-mark {
-  width: 26px;
-  height: 28px;
-}
-@media (max-width: 540px) {
-  .wrapping .logo {
-    font-size: 17px;
-  }
 }
 .award-title.long-award {
   font-size: clamp(29px, 3.85vw, 69px);

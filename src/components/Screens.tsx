@@ -12,7 +12,7 @@ export function SharedLink({ squad }: { squad: SquadPayload }) {
     <main className="shared-screen">
       <span className="shared-logo">
         <LogoMark className="logo-mark" />
-        Squad Wrapped
+        <span className="logo-text">Squad Wrapped</span>
       </span>
       <span className="shared-deco shared-deco-pink" aria-hidden="true" />
       <span className="shared-deco shared-deco-lime" aria-hidden="true" />
@@ -102,7 +102,7 @@ export function BrokenLink() {
     <main className="lost-screen">
       <span className="lost-logo">
         <LogoMark className="logo-mark" />
-        Squad Wrapped
+        <span className="logo-text">Squad Wrapped</span>
       </span>
       <span className="lost-deco lost-deco-pink" aria-hidden="true" />
       <span className="lost-deco lost-deco-corner bh-grow" style={{ animationDelay: ".2s" }} aria-hidden="true" />
@@ -196,7 +196,7 @@ export function CouldntWrap({
       <div className="oops-head">
         <Link href="/" className="oops-logo">
           <LogoMark className="logo-mark" />
-          Squad Wrapped
+          <span className="logo-text">Squad Wrapped</span>
         </Link>
         <span className="oops-squad">{squadName}</span>
       </div>

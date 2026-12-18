@@ -149,7 +149,7 @@ export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreat
         <div className="card-topbar only-desktop-flex">
           <Link href="/" className="logo">
             <LogoMark className="logo-mark" />
-            Squad Wrapped
+            <span className="logo-text">Squad Wrapped</span>
           </Link>
         </div>
       )}
