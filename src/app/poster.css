@@ -1235,3 +1235,8 @@
     padding-bottom: 14px;
   }
 }
+
+/* The loading bar is always fully striped; the white shimmer only covered its first 260px and read as an empty patch. */
+.wrapping .progress .sw-glint {
+  display: none;
+}
