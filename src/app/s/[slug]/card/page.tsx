@@ -1,10 +1,10 @@
-import Card from "@/components/Card";
 import { BrokenLink } from "@/components/Screens";
+import StoryFlow from "@/components/StoryFlow";
 import { fetchSquad } from "@/lib/api";
 
 export default async function CardPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const squad = await fetchSquad(slug);
   if (!squad) return <BrokenLink />;
-  return <Card squad={squad} />;
+  return <StoryFlow squad={squad} />;
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import PrintPicker from "./PrintPicker";
 import { ranked } from "@/lib/shareLayout";
-import { jingleEnabled, jinglePaused, pauseJingle, playJingle, setJingleEnabled } from "@/lib/jingle";
+import { jingleEnabled, jinglePaused, playJingle, releaseJingle, setJingleEnabled } from "@/lib/jingle";
 import type { SquadPayload } from "@/lib/types";
 
 const STICKERS = ["#E2F21C", "#60DF96", "#FF9ED8", "#FF685E"];
@@ -21,7 +21,16 @@ function splitTitle(name: string): [string, string | null] {
   return [words.slice(0, -1).join(" "), words[words.length - 1]];
 }
 
-export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreate?: () => void }) {
+export default function Card({
+  squad,
+  onCreate,
+  onReplay,
+}: {
+  squad: SquadPayload;
+  onCreate?: () => void;
+  /** Replay the story in place (same page, music keeps going). */
+  onReplay?: () => void;
+}) {
   const [toast, setToast] = useState<string | null>(null);
   const [narrating, setNarrating] = useState(false);
   const [soundOn, setSoundOn] = useState(() => jingleEnabled());
@@ -41,7 +50,7 @@ export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreat
     return () => {
       window.removeEventListener("pointerdown", retry);
       window.removeEventListener("touchstart", retry);
-      pauseJingle();
+      releaseJingle();
     };
   }, [onCreate]);
 
@@ -234,7 +243,18 @@ export default function Card({ squad, onCreate }: { squad: SquadPayload; onCreat
                 {narrating ? "❚❚ Pause narrator" : "▶ Play narrator"}
               </button>
               <audio ref={narratorRef} src="/audio/narrator.mp3" preload="none" onEnded={() => setNarrating(false)} />
-              <Link href={`/s/${squad.slug}/story`} className="btn-ghost sw-up" style={{ animationDelay: "1.75s" }}>
+              <Link
+                href={`/s/${squad.slug}/story`}
+                className="btn-ghost sw-up"
+                style={{ animationDelay: "1.75s" }}
+                onClick={(e) => {
+                  // Only a plain left click replays in place; modified clicks keep opening a new tab/window.
+                  if (!onReplay || e.defaultPrevented || e.button !== 0) return;
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  onReplay();
+                }}
+              >
                 Watch the story again
               </Link>
               <div className="card-qr only-desktop-flex" aria-hidden="true">
