@@ -1252,3 +1252,17 @@
 .wrapping .progress .sw-glint {
   display: none;
 }
+
+/* Wide desktops: bigger award handle and title. Kept last so it beats the
+   base .award-title / .award-title.long-award rules above. */
+@media (min-width: 1500px) {
+  .award-handle {
+    font-size: clamp(24px, 1.6vw, 30px);
+  }
+  .award-title {
+    font-size: clamp(90px, 6.6vw, 140px);
+  }
+  .award-title.long-award {
+    font-size: clamp(69px, 4.9vw, 104px);
+  }
+}

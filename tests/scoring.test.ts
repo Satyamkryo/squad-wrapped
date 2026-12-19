@@ -125,6 +125,24 @@ describe("assignAwards", () => {
     expect(assigned.find((a) => a.stats.username === "rev")?.awardId).toBe("reviewer");
     expect(assigned.find((a) => a.stats.username === "idle")?.awardId).toBe("steady_shipper");
   });
+
+  it("never shows a signal award whose displayed stat rounds to zero", () => {
+    const users = [
+      user("top", { totalContributions: 900, totalCommits: 500 }),
+      // 1 review per 100 commits: positive metric, but displays as "0.0×".
+      user("tiny", { totalContributions: 400, totalCommits: 100, totalReviews: 1 }),
+      // 1 night commit of 300 sampled: positive metric, but displays as "0%".
+      user("dim", { totalContributions: 300, totalCommits: 300, commitsSampled: 300, nightCommits: 1 }),
+      user("low", { totalContributions: 10 }),
+    ];
+    const members = buildMembers(users);
+    for (const m of members) {
+      if (m.awardId === "ghost") continue;
+      expect(m.stat.value, `${m.username} got ${m.award} with ${m.stat.display}`).toBeGreaterThan(0);
+    }
+    expect(members.find((m) => m.username === "tiny")?.awardId).toBe("steady_shipper");
+    expect(members.find((m) => m.username === "dim")?.awardId).toBe("steady_shipper");
+  });
 });
 
 describe("metrics", () => {

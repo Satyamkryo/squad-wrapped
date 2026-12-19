@@ -2367,12 +2367,8 @@ body:has(dialog[open]) {
     padding: 64px 8vw 64px 96px;
     gap: 28px;
   }
-  .award-handle {
-    font-size: 28px;
-  }
-  .award-title {
-    font-size: clamp(104px, 8vw, 156px);
-  }
+  /* .award-handle / .award-title wide sizes live at the end of poster.css,
+     which loads after this file and would otherwise override them. */
   .award-stat b {
     font-size: clamp(84px, 6.4vw, 124px);
   }
@@ -2449,5 +2445,23 @@ body:has(dialog[open]) {
     font-size: 22px;
     padding: 8px 18px;
     border-width: 2.5px;
+  }
+}
+
+/* Mobile: content still scrolls (landing form, squad card on short phones),
+   but without a visible scrollbar eating 15px of an already narrow layout. */
+@media (max-width: 899px) {
+  html,
+  body,
+  dialog,
+  dialog * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  dialog::-webkit-scrollbar,
+  dialog *::-webkit-scrollbar {
+    display: none;
   }
 }

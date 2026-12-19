@@ -31,6 +31,15 @@ export default function Landing() {
   const [pending, setPending] = useState<string[]>([]);
   const checking = pending.length > 0;
   const inputRef = useRef<HTMLInputElement>(null);
+  // Each check gets its own id; a reply only counts if its id is still the live one
+  // for that username (the chip wasn't removed, or removed and re-added, meanwhile).
+  const liveCheck = useRef(new Map<string, number>());
+  const checkSeq = useRef(0);
+
+  function endCheck(u: string) {
+    liveCheck.current.delete(u);
+    setPending((prev) => prev.filter((x) => x !== u));
+  }
 
   async function addUser() {
     const u = cleanUsername(input);
@@ -51,11 +60,14 @@ export default function Landing() {
     setError(null);
     setUsernames((prev) => [...prev, u]);
     setPending((prev) => [...prev, u]);
+    const id = ++checkSeq.current;
+    liveCheck.current.set(u, id);
     setInput("");
     inputRef.current?.focus();
 
     const res = await checkUsername(u);
-    setPending((prev) => prev.filter((x) => x !== u));
+    if (liveCheck.current.get(u) !== id) return; // chip removed or re-added; stale reply
+    endCheck(u);
     if (!res.exists) {
       setUsernames((prev) => prev.filter((x) => x !== u));
       setError(`No GitHub account called ${u}. Check the spelling.`);
@@ -67,6 +79,7 @@ export default function Landing() {
   }
 
   function removeUser(u: string) {
+    endCheck(u);
     setUsernames((prev) => prev.filter((x) => x !== u));
     setError(null);
   }

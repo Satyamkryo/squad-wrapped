@@ -90,6 +90,14 @@ function displayStat(value: number, suffix: string): string {
 }
 
 /**
+ * A person has earned an award only if they have the signal AND the number shown on
+ * the slide isn't zero after rounding (1 review per 100 commits would read "0.0×").
+ */
+function earned(id: AwardId, s: UserStats): boolean {
+  return metricFor(id, s).primary > 0 && statFor(id, s).value > 0;
+}
+
+/**
  * Pick the `count` best users for `id` from `pool`.
  * Deterministic: ties broken by secondary metric, then alphabetically by username.
  */
@@ -137,16 +145,13 @@ export function assignAwards(users: UserStats[]): { stats: UserStats; awardId: A
   for (const id of order) {
     if (pool.length === 0) break;
     const [best] = pickBest(id, pool, 1);
-    const m = metricFor(id, best);
-    if (m.primary > 0) take(id);
+    if (earned(id, best)) take(id);
   }
   // Second pass: people still waiting get a remaining award only if they genuinely
   // have that signal (no "0% night commits" Night Owls). Biggest contributors pick first.
   const waiting = pickBest("mvp", pool, pool.length);
   for (const person of waiting) {
-    const id = order.find(
-      (a) => !assigned.some((x) => x.awardId === a) && metricFor(a, person).primary > 0,
-    );
+    const id = order.find((a) => !assigned.some((x) => x.awardId === a) && earned(a, person));
     pool.splice(pool.indexOf(person), 1);
     // Nothing they actually earned is left: a neutral award built on their contributions.
     assigned.push({ stats: person, awardId: id ?? "steady_shipper" });

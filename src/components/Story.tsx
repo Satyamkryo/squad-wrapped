@@ -32,7 +32,13 @@ function extraStats(m: MemberResult): { value: number; label: string }[] {
         ]
       : []),
   ];
-  const skip: Record<string, string> = { mvp: "contributions", ghost: "contributions", streak_lord: "streak", reviewer: "reviews" };
+  const skip: Record<string, string> = {
+    mvp: "contributions",
+    ghost: "contributions",
+    steady_shipper: "contributions",
+    streak_lord: "streak",
+    reviewer: "reviews",
+  };
   // Squads wrapped before extras existed only get the contributions pill (when it isn't the headline).
   return all.filter((s) => s.id !== skip[m.awardId] && s.value > 0).slice(0, 3);
 }
