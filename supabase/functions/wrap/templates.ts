@@ -55,6 +55,11 @@ const LINES: Record<AwardId, string[]> = {
     "A one-repo superstar, and honestly? Iconic.",
     "All the fame, none of the pressure of a second hit.",
   ],
+  steady_shipper: [
+    "No drama, no all-nighters, just a steady stream of green squares.",
+    "The quiet backbone of the squad. Ships, repeats, never complains.",
+    "Didn't chase a title. Just kept the commits coming all year.",
+  ],
   ghost: [
     "Either cooking in private repos or touching grass. Respect.",
     "Lurking in the shadows, dropping a commit like a ghost.",

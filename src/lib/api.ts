@@ -42,16 +42,23 @@ export async function wrapSquad(squadName: string, usernames: string[]): Promise
   return body;
 }
 
-export async function checkUsername(username: string): Promise<{ exists: boolean; username?: string }> {
+const CHECK_TIMEOUT_MS = 6000;
+
+export async function checkUsername(username: string): Promise<{ exists: boolean; username?: string; unverified?: boolean }> {
   try {
-    const res = await fetch(`${FN_URL}?check=${encodeURIComponent(username)}`, { headers: authHeaders });
+    // No custom headers on purpose: a plain GET skips the CORS preflight round trip
+    // (the function runs with verify_jwt=false, so the apikey isn't needed).
+    const res = await fetch(`${FN_URL}?check=${encodeURIComponent(username)}`, {
+      signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
+    });
     // If the checker itself is rate-limited or down, don't block the user —
     // the wrap endpoint validates every username again before fetching.
-    if (!res.ok) return { exists: true };
+    if (!res.ok) return { exists: true, unverified: true };
     const body = (await res.json()) as { exists?: boolean; username?: string };
     return { exists: !!body.exists, username: body.username };
   } catch {
-    return { exists: true };
+    // Timeout or network failure: let them continue, wrap re-validates.
+    return { exists: true, unverified: true };
   }
 }
 

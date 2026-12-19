@@ -14,6 +14,8 @@ export type MemberResult = {
   colors: AwardColors;
   contributions: number;
   rank?: number;
+  /** Secondary stats; missing on squads wrapped before 2026-12-19. */
+  extras?: { commits: number; prs: number; reviews: number; streak: number; languages: number };
 };
 
 export type SquadPayload = {

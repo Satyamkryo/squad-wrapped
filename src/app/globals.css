@@ -2360,3 +2360,94 @@ body:has(dialog[open]) {
 @media (min-width: 600px) and (max-width: 899px) and (pointer: fine) {
   .award-body { padding-inline: 84px; }
 }
+
+/* Wide desktops: let the award copy grow into the space beside the art. */
+@media (min-width: 1500px) {
+  .award-body {
+    padding: 64px 8vw 64px 96px;
+    gap: 28px;
+  }
+  .award-handle {
+    font-size: 28px;
+  }
+  .award-title {
+    font-size: clamp(104px, 8vw, 156px);
+  }
+  .award-stat b {
+    font-size: clamp(84px, 6.4vw, 124px);
+  }
+  .award-stat em {
+    font-size: 28px;
+  }
+  .award-line {
+    font-size: clamp(34px, 2.5vw, 46px);
+    max-width: 960px;
+  }
+}
+
+/* Username chip while it's being verified in the background */
+.user-chip.is-checking {
+  opacity: 0.7;
+}
+.user-chip .chip-spin {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: sw-chip-spin 0.7s linear infinite;
+  vertical-align: -1px;
+}
+@keyframes sw-chip-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .user-chip .chip-spin {
+    animation: none;
+    border-right-color: currentColor;
+    opacity: 0.5;
+  }
+}
+
+/* Secondary stats under the award quote */
+.award-extras {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.award-extras li {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  border: 2px solid var(--ink);
+  border-radius: 100px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+.award-extras b {
+  color: var(--ink);
+  font-weight: 800;
+}
+@media (min-width: 900px) {
+  .award-extras {
+    gap: 10px;
+  }
+  .award-extras li {
+    font-size: 18px;
+    padding: 7px 16px;
+  }
+}
+@media (min-width: 1500px) {
+  .award-extras li {
+    font-size: 22px;
+    padding: 8px 18px;
+    border-width: 2.5px;
+  }
+}
