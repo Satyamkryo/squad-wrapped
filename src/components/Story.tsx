@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { jingleEnabled, jinglePaused, pauseJingle, playJingle, setJingleEnabled } from "@/lib/jingle";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Gift, Zigzag, Burst } from "./Graphics";
 import type { MemberResult, SquadPayload } from "@/lib/types";
 
@@ -230,6 +230,11 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
   const [soundOn, setSoundOn] = useState(() => jingleEnabled());
   const touchX = useRef<number | null>(null);
   const cardUrl = `/s/${squad.slug}/card`;
+  const editUrl = useMemo(() => {
+    const qs = new URLSearchParams({ edit: "1", squad: squad.squadName });
+    squad.members.forEach((m) => qs.append("u", m.username.toLowerCase()));
+    return `/?${qs.toString()}`;
+  }, [squad.squadName, squad.members]);
 
   // Story jingle (generated with Shelled Sheep Music): loops across every slide
   // and keeps going into the share card page.
@@ -296,16 +301,16 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
       }}
     >
       {/* Real stories get their own close (the demo's lives on the landing dialog).
-          Client-side nav so the jingle carries on into the card, like finishing does. */}
+          It cancels the story and reopens the builder with this squad filled in. */}
       {!onFinish && (
         <a
-          href={cardUrl}
+          href={editUrl}
           className="close story-close"
-          aria-label="Close story and see the squad card"
+          aria-label="Close story and edit the squad"
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            router.push(cardUrl);
+            router.push(editUrl);
           }}
         >
           ×

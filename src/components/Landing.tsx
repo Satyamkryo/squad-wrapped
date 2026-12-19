@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { checkUsername } from "@/lib/api";
 import { LogoMark, Burst, Zigzag } from "./Graphics";
 import Parade from "./Parade";
@@ -26,6 +26,22 @@ export default function Landing() {
   const [usernames, setUsernames] = useState<string[]>([]);
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
+
+  // Closing a story (×) lands here with ?edit=1&squad=…&u=… so the squad can be tweaked.
+  // These names came from an already-wrapped squad, so they skip the GitHub check.
+  // Read once, then drop the query so a reload or the logo gives a fresh, empty builder.
+  useEffect(() => {
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get("edit") !== "1") return;
+    const names: string[] = [];
+    for (const raw of qs.getAll("u")) {
+      const u = cleanUsername(raw);
+      if (USERNAME_RE.test(u) && !u.includes("--") && !names.includes(u)) names.push(u);
+    }
+    setUsernames(names.slice(0, MAX_USERS));
+    setSquadName((qs.get("squad") || "").trim().slice(0, 40));
+    window.history.replaceState(null, "", "/");
+  }, []);
 
   // Usernames shown as chips but still being verified against GitHub in the background.
   const [pending, setPending] = useState<string[]>([]);
