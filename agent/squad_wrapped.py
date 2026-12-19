@@ -75,15 +75,15 @@ def parse_request(text: str) -> dict[str, Any] | None:
             continue
         if low not in usernames:
             usernames.append(low)
-        if len(usernames) >= MAX_USERS:
-            break
 
     if len(usernames) < 2:
         return None
 
+    # Chat stays inside ASI:One's reply window, so extra names are left out (and the reply says so).
+    usernames, left_out = usernames[:MAX_USERS], usernames[MAX_USERS:]
     if not squad_name:
         squad_name = f"{usernames[0]}'s Squad"
-    return {"squad_name": squad_name, "usernames": usernames}
+    return {"squad_name": squad_name, "usernames": usernames, "left_out": left_out}
 
 
 def _config() -> tuple[str, str, str]:
@@ -114,7 +114,7 @@ def _error_text(code: str, username: str | None = None) -> str:
     return "Something went wrong while wrapping that squad. Try again in a minute."
 
 
-def _format_reply(payload: dict[str, Any], site: str) -> str:
+def _format_reply(payload: dict[str, Any], site: str, left_out: list[str] | None = None) -> str:
     name = payload.get("squadName") or "Your squad"
     total = int(payload.get("totalContributions") or 0)
     year = payload.get("year") or 2026
@@ -130,6 +130,13 @@ def _format_reply(payload: dict[str, Any], site: str) -> str:
         lines += ["", summary]
     slug = payload.get("slug", "")
     lines += ["", f"Full animated story & squad card: {site}/s/{slug}"]
+    if left_out:
+        names = ", ".join(f"@{u}" for u in left_out)
+        lines += [
+            "",
+            f"_Chat wraps take up to {MAX_USERS} people, so I left out {names}. "
+            f"Wrap up to 8 on the website: {site}_",
+        ]
     return "\n".join(lines)
 
 
@@ -139,6 +146,7 @@ def wrap_squad_sync(text: str, timeout: float | None = None) -> dict[str, Any]:
     parsed = parse_request(text)
     if parsed is None:
         return {
+            "kind": "help",
             "text": HELP_TEXT,
             "model": "squad-wrapped",
             "latency_ms": max(1, int((time.perf_counter() - started) * 1000)),
@@ -176,20 +184,34 @@ def wrap_squad_sync(text: str, timeout: float | None = None) -> dict[str, Any]:
         except Exception:
             pass
         return {
+            "kind": "error",
             "text": _error_text(code, username),
             "model": "squad-wrapped",
             "latency_ms": max(1, int((time.perf_counter() - started) * 1000)),
         }
     except Exception as exc:  # timeout, DNS, connection reset
+        if isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError):
+            # The backend keeps working after we stop waiting, so a retry is usually instant.
+            return {
+                "kind": "slow",
+                "text": (
+                    "Still fetching this squad from GitHub. New faces take a few seconds the first time. "
+                    "Send the same message again and it should be ready."
+                ),
+                "model": "squad-wrapped",
+                "latency_ms": max(1, int((time.perf_counter() - started) * 1000)),
+            }
         return {
-            "text": f"Squad Wrapped took too long or couldn't be reached ({type(exc).__name__}). Try again in a moment.",
+            "kind": "error",
+            "text": f"Squad Wrapped couldn't be reached ({type(exc).__name__}). Try again in a moment.",
             "model": "squad-wrapped",
             "latency_ms": max(1, int((time.perf_counter() - started) * 1000)),
         }
 
     latency_ms = max(1, int((time.perf_counter() - started) * 1000))
     return {
-        "text": _format_reply(payload, site),
+        "kind": "wrap",
+        "text": _format_reply(payload, site, parsed["left_out"]),
         "model": "squad-wrapped",
         "latency_ms": latency_ms,
     }

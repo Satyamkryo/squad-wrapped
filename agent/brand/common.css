@@ -1,0 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Rammetto+One&family=Shrikhand&display=block");
+:root{--lime:#E2F21C;--cobalt:#3A36F2;--candy:#FF9ED8;--tomato:#FF3B2F;--grass:#23B25A;--black:#121212;--paper:#fffbed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;font-family:Outfit,sans-serif;color:var(--black)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 15px;border:2.5px solid var(--black);border-radius:17px;font-weight:900;font-size:15px;box-shadow:2px 3px var(--black)}
+.pill i{display:block;width:10px;height:10px;background:currentColor}

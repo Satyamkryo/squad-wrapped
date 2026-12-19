@@ -1266,3 +1266,145 @@
     font-size: clamp(69px, 4.9vw, 104px);
   }
 }
+
+/* ---- ASI:One agent card + partner credits ---- */
+.agent-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 9px 14px 9px 9px;
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--black);
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.agent-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px var(--candy);
+}
+.agent-link:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+.agent-link:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+.agent-link-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--black);
+  border-radius: 10px;
+  background: var(--cobalt);
+  color: var(--lime);
+}
+.agent-link-text {
+  flex: 1;
+  min-width: 0;
+  color: #4a4a4a;
+  font-weight: 600;
+}
+.agent-link-text b {
+  color: var(--black);
+  font-weight: 800;
+}
+.agent-link-arrow {
+  flex: none;
+  font-size: 16px;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-link {
+    transition: none;
+  }
+}
+@media (min-width: 821px) and (max-height: 815px) {
+  .agent-link {
+    margin-top: 16px;
+    padding-block: 7px;
+  }
+}
+.agent-link-short {
+  display: none;
+}
+@media (max-width: 540px) {
+  .agent-link {
+    gap: 10px;
+    margin-top: 14px;
+    padding: 6px 12px 6px 6px;
+    font-size: 13px;
+  }
+  .agent-link-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .agent-link-long {
+    display: none;
+  }
+  .agent-link-short {
+    display: inline;
+  }
+}
+
+.landing footer {
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+@media (max-width: 540px) {
+  .landing footer .foot-sep {
+    display: none;
+  }
+}
+
+.guide-note {
+  margin: -6px 0 22px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.guide-note a {
+  font-weight: 700;
+  color: var(--black);
+  text-underline-offset: 3px;
+}
+
+/* Quiet "make your own" line under the squad card credits */
+.card-make {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+.card-make a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.card-make a:hover {
+  color: var(--lime);
+}
+
+/* Partner links inside the How it works steps */
+.guide li a {
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide li a:hover {
+  color: var(--cobalt);
+}

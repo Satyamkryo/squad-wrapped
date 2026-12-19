@@ -1,36 +1,17 @@
 import { ImageResponse } from "next/og";
 import { fetchSquad } from "@/lib/api";
+import { getFonts } from "@/lib/ogFonts";
 import { palettes, ranked } from "@/lib/shareLayout";
 
 export const alt = "Squad Wrapped card";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Module-level cache so fonts are fetched once per warm instance.
-let fontCache: Promise<{ name: string; data: ArrayBuffer; weight: 600 | 900 }[]> | null = null;
-
-async function loadFont(family: string, weight: 600 | 900) {
-  const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@${weight}&display=swap`;
-  // An old Safari User-Agent makes Google Fonts serve TrueType, which Satori can render.
-  const css = await fetch(cssUrl, {
-    headers: {
-      "User-Agent":
-        "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1",
-    },
-  }).then((r) => r.text());
-  const m = /src:\s*url\(([^)]+)\)/.exec(css);
-  if (!m) throw new Error("font url not found");
-  const data = await fetch(m[1]).then((r) => r.arrayBuffer());
-  return { name: "Outfit", data, weight };
-}
-
-async function getFonts() {
-  if (!fontCache) {
-    fontCache = Promise.all([loadFont("Outfit", 900), loadFont("Outfit", 600)]).catch(() => []);
-  }
-  const fonts = await fontCache;
-  return fonts.length ? fonts : undefined;
-}
+const getOutfit = () =>
+  getFonts([
+    ["Outfit", 900],
+    ["Outfit", 600],
+  ]);
 
 function FallbackCard() {
   const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://squad-wrapped.vercel.app").replace(/\/+$/, "");
@@ -66,11 +47,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const squad = await fetchSquad(slug);
   if (!squad) {
-    const fonts = await getFonts();
+    const fonts = await getOutfit();
     return new ImageResponse(<FallbackCard />, { ...size, fonts });
   }
 
-  const fonts = await getFonts();
+  const fonts = await getOutfit();
   // Social networks crop portrait images. Use a separate wide composition with all members.
   const members = ranked(squad.members);
   const cols = members.length <= 4 ? 2 : members.length <= 6 ? 3 : 4;

@@ -186,13 +186,12 @@ async def handle_user_query(
             )
         reply_summary = str(result.get("text", "")).strip()
         _append_history(sender, clean_text, reply_summary)
+        kind = result.get("kind", "wrap")
+        titles = {"help": "Squad Wrapped — how it works", "slow": "Squad Wrapped — almost there"}
         return format_structured_reply(
-            title="Squad Wrapped",
+            title=titles.get(kind, "Squad Wrapped"),
             summary=reply_summary,
-            actions=[
-                "Open the story link to swipe through every award.",
-                "Wrap another squad: `wrap my squad: <2-4 GitHub usernames>`",
-            ],
+            actions=REPLY_ACTIONS.get(kind, REPLY_ACTIONS["error"]),
             model=str(result.get("model", "squad-wrapped")),
             latency_ms=int(result.get("latency_ms", 0)),
             status="completed",
@@ -227,6 +226,28 @@ async def handle_user_query(
         )
 
 
+SITE_URL = (os.getenv("SQUAD_WRAPPED_SITE") or "https://squad-wrapped.vercel.app").strip().rstrip("/")
+
+# Follow-up suggestions shown under each reply, by reply kind.
+REPLY_ACTIONS: dict[str, list[str]] = {
+    "wrap": [
+        "Open the story link to swipe through every award.",
+        "Wrap another squad: `wrap my squad: <2-4 GitHub usernames>`",
+    ],
+    "help": [
+        "Try it: `wrap my squad: torvalds, gaearon, octocat`",
+        f"Bigger squad? The website wraps up to 8: {SITE_URL}",
+    ],
+    "slow": ["Send the same message again in a few seconds."],
+    "error": ["Fix the list and try again: `wrap my squad: <2-4 GitHub usernames>`"],
+}
+
+AGENT_DESCRIPTION = (
+    "Wrap your dev squad's 2026 on GitHub: send 2-4 usernames and get an award per person, "
+    "AI one-liners and a shareable animated story."
+)
+
+
 def create_uagent():
     """Construct the uAgents Agent + Chat Protocol instance."""
     from uagents import Agent, Context, Protocol
@@ -251,6 +272,11 @@ def create_uagent():
         seed=seed or "shipmas-dev-seed-change-me",
         port=_int_env("AGENT_PORT", 8001),
         mailbox=os.getenv("AGENT_MAILBOX", "true").lower() == "true",
+        # Profile shown on Agentverse / ASI:One, published when the agent connects.
+        description=AGENT_DESCRIPTION,
+        readme_path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "AGENTVERSE.md"),
+        avatar_url=f"{SITE_URL}/agent/avatar.png",
+        publish_agent_details=True,
     )
 
     chat_proto = Protocol(spec=chat_protocol_spec)
