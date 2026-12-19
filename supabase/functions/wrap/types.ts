@@ -47,6 +47,7 @@ export type AwardId =
   | "graveyard_keeper"
   | "final_v2_real"
   | "one_hit_wonder"
+  | "steady_shipper"
   | "ghost";
 
 export type AwardColors = {
@@ -64,7 +65,11 @@ export type MemberResult = {
   line: string;
   colors: AwardColors;
   contributions: number;
+  /** Secondary stats shown under the award on the story slide. */
+  extras?: MemberExtras;
 };
+
+export type MemberExtras = { commits: number; prs: number; reviews: number; streak: number; languages: number };
 
 export type SquadPayload = {
   slug: string;

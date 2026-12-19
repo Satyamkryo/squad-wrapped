@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { jingleEnabled, jinglePaused, pauseJingle, playJingle, setJingleEnabled } from "@/lib/jingle";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Gift, Zigzag, Burst } from "./Graphics";
 import type { MemberResult, SquadPayload } from "@/lib/types";
 
@@ -17,6 +17,31 @@ const papers = [
   ["#6CE39B", "#FF9ED8", "#FFFFFF"],
   ["#BDBBFF", "#E2F21C", "#FF9ED8"],
 ];
+
+/** Up to three secondary stats, skipping whatever the award itself already headlines. */
+function extraStats(m: MemberResult): { value: number; label: string }[] {
+  const x = m.extras;
+  const all: { id: string; value: number; label: string }[] = [
+    { id: "contributions", value: m.contributions, label: "contributions" },
+    ...(x
+      ? [
+          { id: "commits", value: x.commits, label: "commits" },
+          { id: "prs", value: x.prs, label: "PRs" },
+          { id: "streak", value: x.streak, label: "day streak" },
+          { id: "reviews", value: x.reviews, label: "reviews" },
+        ]
+      : []),
+  ];
+  const skip: Record<string, string> = {
+    mvp: "contributions",
+    ghost: "contributions",
+    steady_shipper: "contributions",
+    streak_lord: "streak",
+    reviewer: "reviews",
+  };
+  // Squads wrapped before extras existed only get the contributions pill (when it isn't the headline).
+  return all.filter((s) => s.id !== skip[m.awardId] && s.value > 0).slice(0, 3);
+}
 
 function AwardSlide({ m, idx }: { m: MemberResult; idx: number }) {
   const [shown, setShown] = useState(0);
@@ -41,8 +66,11 @@ function AwardSlide({ m, idx }: { m: MemberResult; idx: number }) {
       };
       raf = requestAnimationFrame(step);
     }, 950);
+    // rAF is throttled in background/embedded tabs; never leave the stat stuck at 0.
+    const settle = setTimeout(() => setShown(m.stat.value), 950 + 1100 + 250);
     return () => {
       if (timer) clearTimeout(timer);
+      clearTimeout(settle);
       cancelAnimationFrame(raf);
     };
   }, [m.stat.value, idx]);
@@ -125,6 +153,15 @@ function AwardSlide({ m, idx }: { m: MemberResult; idx: number }) {
           <p className="award-line rise" style={{ animationDelay: "1.15s" }}>
             &ldquo;{m.line}&rdquo;
           </p>
+          {extraStats(m).length > 0 && (
+            <ul className="award-extras rise" style={{ animationDelay: "1.3s" }} aria-label="More stats">
+              {extraStats(m).map((x) => (
+                <li key={x.label}>
+                  <b>{x.value.toLocaleString("en-US")}</b> {x.label}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
 
@@ -193,6 +230,11 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
   const [soundOn, setSoundOn] = useState(() => jingleEnabled());
   const touchX = useRef<number | null>(null);
   const cardUrl = `/s/${squad.slug}/card`;
+  const editUrl = useMemo(() => {
+    const qs = new URLSearchParams({ edit: "1", squad: squad.squadName });
+    squad.members.forEach((m) => qs.append("u", m.username.toLowerCase()));
+    return `/?${qs.toString()}`;
+  }, [squad.squadName, squad.members]);
 
   // Story jingle (generated with Shelled Sheep Music): loops across every slide
   // and keeps going into the share card page.
@@ -242,7 +284,7 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
 
   return (
     <main
-      className={`story${isIntro ? " intro" : ""}`}
+      className={`story${isIntro ? " intro" : ""}${onFinish ? "" : " has-close"}`}
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
         if (soundOn && jinglePaused()) playJingle();
@@ -258,6 +300,22 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
         else if (dx > 40) prev();
       }}
     >
+      {/* Real stories get their own close (the demo's lives on the landing dialog).
+          It cancels the story and reopens the builder with this squad filled in. */}
+      {!onFinish && (
+        <a
+          href={editUrl}
+          className="close story-close"
+          aria-label="Close story and edit the squad"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            router.push(editUrl);
+          }}
+        >
+          ×
+        </a>
+      )}
       <button
         type="button"
         className="story-sound"

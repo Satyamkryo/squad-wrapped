@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
@@ -15,7 +14,9 @@ const securityHeaders = [
       "img-src 'self' data: https://avatars.githubusercontent.com https://*.githubusercontent.com",
       "font-src 'self' data:",
       "connect-src 'self' https://rtekuufpsgvkiumaxlrk.supabase.co",
-      "frame-ancestors 'none'",
+      // Embeddable so hackathon / showcase previews (e.g. Merry Shipmas) can iframe it.
+      // No accounts or sensitive actions on the site, so clickjacking risk is minimal.
+      "frame-ancestors 'self' https:",
       "base-uri 'self'",
       "form-action 'self'",
     ].join("; "),

@@ -10,6 +10,7 @@ export const AWARDS: { id: AwardId; title: string; colors: AwardColors }[] = [
   { id: "reviewer", title: "The Reviewer", colors: { paper: "#DDE2FF", ribbon: "#FF4B2B", ink: "#0B1B66" } },
   { id: "graveyard_keeper", title: "Graveyard Keeper", colors: { paper: "#C9CFF2", ribbon: "#2140F2", ink: "#0B1B66" } },
   { id: "one_hit_wonder", title: "One-Hit Wonder", colors: { paper: "#FFE38A", ribbon: "#FF4B2B", ink: "#0B1B66" } },
+  { id: "steady_shipper", title: "Steady Shipper", colors: { paper: "#BDBBFF", ribbon: "#FF4B2B", ink: "#0B1B66" } },
   { id: "ghost", title: "Ghost", colors: { paper: "#EEF1FF", ribbon: "#2140F2", ink: "#0B1B66" } },
 ];
 
@@ -45,6 +46,8 @@ export function metricFor(id: AwardId, s: UserStats): Metric {
         primary: s.totalStars > 0 ? share(s.topRepoStars, s.totalStars) : 0,
         secondary: s.topRepoStars,
       };
+    case "steady_shipper":
+      return { primary: s.totalContributions, secondary: s.totalCommits };
     case "ghost":
       // Fewest contributions: negate so "higher is better" stays consistent.
       return { primary: -s.totalContributions, secondary: -s.totalCommits };
@@ -74,6 +77,8 @@ function statFor(id: AwardId, s: UserStats): { value: number; suffix: string; la
       return { value: s.lowEffortCommits, suffix: "", label: 'commits that just said "fix" or "wip"' };
     case "one_hit_wonder":
       return { value: pct(share(s.topRepoStars, s.totalStars)), suffix: "%", label: "of their stars live in one repo" };
+    case "steady_shipper":
+      return { value: s.totalContributions, suffix: "", label: "contributions, shipped steadily all year" };
     case "ghost":
       return { value: s.totalContributions, suffix: "", label: "public contributions all year" };
   }
@@ -82,6 +87,14 @@ function statFor(id: AwardId, s: UserStats): { value: number; suffix: string; la
 function displayStat(value: number, suffix: string): string {
   const formatted = suffix === "×" || !Number.isInteger(value) ? value.toFixed(1) : value.toLocaleString("en-US");
   return formatted + suffix;
+}
+
+/**
+ * A person has earned an award only if they have the signal AND the number shown on
+ * the slide isn't zero after rounding (1 review per 100 commits would read "0.0×").
+ */
+function earned(id: AwardId, s: UserStats): boolean {
+  return metricFor(id, s).primary > 0 && statFor(id, s).value > 0;
 }
 
 /**
@@ -99,8 +112,10 @@ export function pickBest(id: AwardId, pool: UserStats[], count = 1): UserStats[]
 }
 
 /**
- * Assign exactly one award per person, never repeating an award.
- * Awards are handed out in priority order; the last remaining person gets Ghost.
+ * Assign exactly one award per person. Signal-based awards are never repeated and
+ * never handed to someone with no signal for them; people left without an earned
+ * award get Steady Shipper (the only award that can repeat). Ghost goes to the
+ * fewest contributor.
  */
 export function assignAwards(users: UserStats[]): { stats: UserStats; awardId: AwardId }[] {
   if (users.length === 0) return [];
@@ -130,14 +145,16 @@ export function assignAwards(users: UserStats[]): { stats: UserStats; awardId: A
   for (const id of order) {
     if (pool.length === 0) break;
     const [best] = pickBest(id, pool, 1);
-    const m = metricFor(id, best);
-    if (m.primary > 0) take(id);
+    if (earned(id, best)) take(id);
   }
-  // Second pass: if signals were sparse and people are still waiting, fill in order.
-  for (const id of order) {
-    if (pool.length === 0) break;
-    if (assigned.some((a) => a.awardId === id)) continue;
-    take(id);
+  // Second pass: people still waiting get a remaining award only if they genuinely
+  // have that signal (no "0% night commits" Night Owls). Biggest contributors pick first.
+  const waiting = pickBest("mvp", pool, pool.length);
+  for (const person of waiting) {
+    const id = order.find((a) => !assigned.some((x) => x.awardId === a) && earned(a, person));
+    pool.splice(pool.indexOf(person), 1);
+    // Nothing they actually earned is left: a neutral award built on their contributions.
+    assigned.push({ stats: person, awardId: id ?? "steady_shipper" });
   }
   assigned.push({ stats: ghost, awardId: "ghost" });
   return assigned;
@@ -157,6 +174,13 @@ export function buildMembers(users: UserStats[]): MemberResult[] {
       line: "",
       colors: def.colors,
       contributions: stats.totalContributions,
+      extras: {
+        commits: stats.totalCommits,
+        prs: stats.totalPRs,
+        reviews: stats.totalReviews,
+        streak: stats.longestStreak,
+        languages: stats.languageCount,
+      },
     };
   });
 }

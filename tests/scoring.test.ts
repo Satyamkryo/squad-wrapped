@@ -100,6 +100,49 @@ describe("assignAwards", () => {
     expect(ids).toHaveLength(8);
     expect(new Set(ids).size).toBe(8);
   });
+
+  it("never hands out a signal award with a zero stat", () => {
+    // Only contributions differ: nobody has night, weekend, streak, review... signals.
+    const users = ["a", "b", "c", "d"].map((u, i) => user(u, { totalContributions: (i + 1) * 100, totalCommits: 50 }));
+    const assigned = assignAwards(users);
+    for (const { stats, awardId } of assigned) {
+      if (awardId === "ghost" || awardId === "steady_shipper") continue;
+      expect(metricFor(awardId, stats).primary).toBeGreaterThan(0);
+    }
+    expect(assigned.find((a) => a.stats.username === "d")?.awardId).toBe("mvp");
+    expect(assigned.find((a) => a.stats.username === "a")?.awardId).toBe("ghost");
+    expect(assigned.filter((a) => a.awardId === "steady_shipper")).toHaveLength(2);
+  });
+
+  it("gives The Reviewer only to someone who actually reviewed", () => {
+    const users = [
+      user("top", { totalContributions: 900, totalCommits: 500 }),
+      user("rev", { totalContributions: 400, totalCommits: 100, totalReviews: 60 }),
+      user("idle", { totalContributions: 300, totalCommits: 200 }),
+      user("low", { totalContributions: 10 }),
+    ];
+    const assigned = assignAwards(users);
+    expect(assigned.find((a) => a.stats.username === "rev")?.awardId).toBe("reviewer");
+    expect(assigned.find((a) => a.stats.username === "idle")?.awardId).toBe("steady_shipper");
+  });
+
+  it("never shows a signal award whose displayed stat rounds to zero", () => {
+    const users = [
+      user("top", { totalContributions: 900, totalCommits: 500 }),
+      // 1 review per 100 commits: positive metric, but displays as "0.0×".
+      user("tiny", { totalContributions: 400, totalCommits: 100, totalReviews: 1 }),
+      // 1 night commit of 300 sampled: positive metric, but displays as "0%".
+      user("dim", { totalContributions: 300, totalCommits: 300, commitsSampled: 300, nightCommits: 1 }),
+      user("low", { totalContributions: 10 }),
+    ];
+    const members = buildMembers(users);
+    for (const m of members) {
+      if (m.awardId === "ghost") continue;
+      expect(m.stat.value, `${m.username} got ${m.award} with ${m.stat.display}`).toBeGreaterThan(0);
+    }
+    expect(members.find((m) => m.username === "tiny")?.awardId).toBe("steady_shipper");
+    expect(members.find((m) => m.username === "dim")?.awardId).toBe("steady_shipper");
+  });
 });
 
 describe("metrics", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { checkUsername } from "@/lib/api";
 import { LogoMark, Burst, Zigzag } from "./Graphics";
 import Parade from "./Parade";
@@ -27,11 +27,37 @@ export default function Landing() {
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const [checking, setChecking] = useState(false);
+  // Closing a story (×) lands here with ?edit=1&squad=…&u=… so the squad can be tweaked.
+  // These names came from an already-wrapped squad, so they skip the GitHub check.
+  // Read once, then drop the query so a reload or the logo gives a fresh, empty builder.
+  useEffect(() => {
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get("edit") !== "1") return;
+    const names: string[] = [];
+    for (const raw of qs.getAll("u")) {
+      const u = cleanUsername(raw);
+      if (USERNAME_RE.test(u) && !u.includes("--") && !names.includes(u)) names.push(u);
+    }
+    setUsernames(names.slice(0, MAX_USERS));
+    setSquadName((qs.get("squad") || "").trim().slice(0, 40));
+    window.history.replaceState(null, "", "/");
+  }, []);
+
+  // Usernames shown as chips but still being verified against GitHub in the background.
+  const [pending, setPending] = useState<string[]>([]);
+  const checking = pending.length > 0;
   const inputRef = useRef<HTMLInputElement>(null);
+  // Each check gets its own id; a reply only counts if its id is still the live one
+  // for that username (the chip wasn't removed, or removed and re-added, meanwhile).
+  const liveCheck = useRef(new Map<string, number>());
+  const checkSeq = useRef(0);
+
+  function endCheck(u: string) {
+    liveCheck.current.delete(u);
+    setPending((prev) => prev.filter((x) => x !== u));
+  }
 
   async function addUser() {
-    if (checking) return;
     const u = cleanUsername(input);
     if (!u) return;
     if (!USERNAME_RE.test(u) || u.includes("--")) {
@@ -46,22 +72,30 @@ export default function Landing() {
       setError("Squad's full — 8 usernames is the max.");
       return;
     }
-    setChecking(true);
+    // Optimistic: show the chip right away and keep the input free for the next name.
     setError(null);
-    const res = await checkUsername(u);
-    setChecking(false);
-    if (!res.exists) {
-      setError(`No GitHub account called ${u}. Check the spelling.`);
-      inputRef.current?.focus();
-      return;
-    }
-    setUsernames((prev) => [...prev, res.username?.toLowerCase() || u]);
+    setUsernames((prev) => [...prev, u]);
+    setPending((prev) => [...prev, u]);
+    const id = ++checkSeq.current;
+    liveCheck.current.set(u, id);
     setInput("");
     inputRef.current?.focus();
-    setError(null);
+
+    const res = await checkUsername(u);
+    if (liveCheck.current.get(u) !== id) return; // chip removed or re-added; stale reply
+    endCheck(u);
+    if (!res.exists) {
+      setUsernames((prev) => prev.filter((x) => x !== u));
+      setError(`No GitHub account called ${u}. Check the spelling.`);
+      return;
+    }
+    if (res.unverified) {
+      setError(`Couldn't verify ${u} in time, so we kept it. We'll double-check when you wrap.`);
+    }
   }
 
   function removeUser(u: string) {
+    endCheck(u);
     setUsernames((prev) => prev.filter((x) => x !== u));
     setError(null);
   }
@@ -180,10 +214,12 @@ export default function Landing() {
                 {usernames.map((u, i) => (
                   <span
                     key={u}
-                    className="user-chip sw-chip"
+                    className={`user-chip sw-chip${pending.includes(u) ? " is-checking" : ""}`}
                     style={{ background: CHIP_COLORS[i % CHIP_COLORS.length], animationDelay: `${0.05 + i * 0.04}s` }}
+                    aria-busy={pending.includes(u) || undefined}
                   >
                     <span>@{u}</span>
+                    {pending.includes(u) && <span className="chip-spin" aria-label="checking" />}
                     <button type="button" aria-label={`Remove ${u}`} onClick={() => removeUser(u)}>
                       ×
                     </button>
@@ -197,7 +233,6 @@ export default function Landing() {
                 @
               </span>
               <input
-                readOnly={checking}
                 ref={inputRef}
                 id="user"
                 className={`text-input${error ? " sw-shake" : ""}`}
@@ -224,9 +259,9 @@ export default function Landing() {
                 type="button"
                 className="btn-add"
                 onClick={() => void addUser()}
-                disabled={checking || !input.trim() || usernames.length >= MAX_USERS}
+                disabled={!input.trim() || usernames.length >= MAX_USERS}
               >
-                {checking ? "…" : "+ Add"}
+                + Add
               </button>
             </div>
             <span className="field-count" aria-live="polite">

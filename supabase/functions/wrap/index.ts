@@ -98,16 +98,19 @@ function newSlug(len = 10): string {
 }
 
 async function handleCheck(req: Request, rawUsername: string | null): Promise<Response> {
-  const hash = await ipHash(req);
-  if (!(await allow("check", hash, 60, 10))) return err(req, 429, "rate_limited");
   const username = normalizeUsername(rawUsername);
   if (!username) return json(req, { exists: false, invalid: true });
 
-  const { data: cached } = await supabase
-    .from("username_checks")
-    .select("exists, avatar_url, checked_at")
-    .eq("username", username)
-    .maybeSingle();
+  // Rate limit and cache lookup are independent: run them together.
+  const [allowed, { data: cached }] = await Promise.all([
+    ipHash(req).then((hash) => allow("check", hash, 60, 10)),
+    supabase
+      .from("username_checks")
+      .select("exists, avatar_url, checked_at")
+      .eq("username", username)
+      .maybeSingle(),
+  ]);
+  if (!allowed) return err(req, 429, "rate_limited");
   if (cached && Date.now() - Date.parse(cached.checked_at) < CHECK_CACHE_MS) {
     return json(req, { exists: cached.exists, username, avatarUrl: cached.avatar_url ?? undefined }, 200, { "Cache-Control": "public, max-age=300" });
   }
@@ -116,12 +119,20 @@ async function handleCheck(req: Request, rawUsername: string | null): Promise<Re
   if (!token) return err(req, 503, "github_not_configured");
   try {
     const r = await checkUserExists(username, token);
-    await supabase.from("username_checks").upsert({
-      username,
-      exists: r.exists,
-      avatar_url: r.avatarUrl ?? null,
-      checked_at: new Date().toISOString(),
-    });
+    // Write the cache after responding; the user shouldn't wait on it.
+    const write = supabase
+      .from("username_checks")
+      .upsert({
+        username,
+        exists: r.exists,
+        avatar_url: r.avatarUrl ?? null,
+        checked_at: new Date().toISOString(),
+      })
+      .then(() => undefined);
+    // deno-lint-ignore no-explicit-any
+    const rt = (globalThis as any).EdgeRuntime;
+    if (rt?.waitUntil) rt.waitUntil(write);
+    else await write;
     return json(req, { exists: r.exists, username: r.login ?? username, avatarUrl: r.avatarUrl }, 200, { "Cache-Control": "public, max-age=300" });
   } catch (e) {
     if (e instanceof GitHubError) return err(req, e.status, e.code);
@@ -237,7 +248,6 @@ async function handleWrap(req: Request): Promise<Response> {
   }
   const summary = ai.ok && ai.summary ? ai.summary : templateSummary(squadName, members);
 
-  const statsByName = new Map(stats.map((s) => [s.username, s]));
   const ranked = rankMembers(members).map((m, i) => ({ m, rank: i + 1 }));
 
   const totals = {
@@ -275,7 +285,6 @@ async function handleWrap(req: Request): Promise<Response> {
     else if (!String(error.code || "").includes("23505")) break;
   }
   if (!payload) return err(req, 500, "server_error");
-  void statsByName;
   return json(req, payload);
 }
 
