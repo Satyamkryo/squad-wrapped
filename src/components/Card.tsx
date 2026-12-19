@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import PrintPicker from "./PrintPicker";
 import { ranked } from "@/lib/shareLayout";
 import { jingleEnabled, jinglePaused, playJingle, releaseJingle, setJingleEnabled } from "@/lib/jingle";
-import { NEBIUS_URL, SHELLED_URL } from "@/lib/links";
+import { AGENT_URL, NEBIUS_URL, SHELLED_URL } from "@/lib/links";
 import type { SquadPayload } from "@/lib/types";
 
 const STICKERS = ["#E2F21C", "#60DF96", "#FF9ED8", "#FF685E"];
@@ -272,6 +272,12 @@ export default function Card({
                 Narrator voice, story jingle, poster art &amp; QR by{" "}
                 <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
                   Shelled AI
+                </a>
+              </p>
+              <p className="card-make sw-up" style={{ animationDelay: "1.95s" }}>
+                Make your own: <Link href="/">on the site</Link> or with{" "}
+                <a href={AGENT_URL} target="_blank" rel="noopener noreferrer">
+                  our ASI:One agent
                 </a>
               </p>
             </>

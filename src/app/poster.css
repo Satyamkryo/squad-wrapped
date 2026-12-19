@@ -1379,3 +1379,21 @@
   color: var(--black);
   text-underline-offset: 3px;
 }
+
+/* Quiet "make your own" line under the squad card credits */
+.card-make {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+.card-make a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.card-make a:hover {
+  color: var(--lime);
+}
