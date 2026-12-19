@@ -1,0 +1,29 @@
+# Backup trigger for Vercel production deploys.
+# Vercel's GitHub integration sometimes misses pushes to main (PR #1 and PR #3 merges
+# never started a build). This calls a Vercel Deploy Hook on every push to main so
+# production always rebuilds. If Vercel's own trigger also fires, it just builds twice.
+#
+# Setup (once): Vercel -> squad-wrapped -> Settings -> Git -> Deploy Hooks ->
+# create a hook for branch "main", then save its URL as the repo secret
+# VERCEL_DEPLOY_HOOK_URL (GitHub -> Settings -> Secrets and variables -> Actions).
+name: Deploy production (backup trigger)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Call the Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::VERCEL_DEPLOY_HOOK_URL is not set, skipping the backup deploy."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" -o /dev/null -w "Vercel deploy hook answered HTTP %{http_code}\n"
