@@ -248,7 +248,9 @@ export default function Card({
                 className="btn-ghost sw-up"
                 style={{ animationDelay: "1.75s" }}
                 onClick={(e) => {
-                  if (!onReplay) return;
+                  // Only a plain left click replays in place; modified clicks keep opening a new tab/window.
+                  if (!onReplay || e.defaultPrevented || e.button !== 0) return;
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                   e.preventDefault();
                   onReplay();
                 }}
