@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { jingleEnabled, jinglePaused, pauseJingle, playJingle, setJingleEnabled } from "@/lib/jingle";
+import { jingleEnabled, jinglePaused, pauseJingle, playJingle, releaseJingle, setJingleEnabled } from "@/lib/jingle";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Gift, Zigzag, Burst } from "./Graphics";
 import type { MemberResult, SquadPayload } from "@/lib/types";
@@ -223,10 +223,22 @@ function StoryArrow() {
   );
 }
 
-export default function Story({ squad, onFinish }: { squad: SquadPayload; onFinish?: () => void }) {
+export default function Story({
+  squad,
+  onFinish,
+  onDone,
+  startAt = 0,
+}: {
+  squad: SquadPayload;
+  /** Demo story: finish into the landing's sample card. */
+  onFinish?: () => void;
+  /** Real story: finish into the squad card without leaving the page. */
+  onDone?: () => void;
+  startAt?: number;
+}) {
   const router = useRouter();
   const total = 1 + squad.members.length; // intro + one slide per member
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(() => Math.min(Math.max(0, startAt), total - 1));
   const [soundOn, setSoundOn] = useState(() => jingleEnabled());
   const touchX = useRef<number | null>(null);
   const cardUrl = `/s/${squad.slug}/card`;
@@ -245,7 +257,7 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
 
   useEffect(() => {
     return () => {
-      pauseJingle();
+      releaseJingle();
     };
   }, []);
 
@@ -260,8 +272,9 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
   const next = useCallback(() => {
     if (idx < total - 1) setIdx(idx + 1);
     else if (onFinish) onFinish();
+    else if (onDone) onDone();
     else router.push(cardUrl);
-  }, [idx, total, router, cardUrl, onFinish]);
+  }, [idx, total, router, cardUrl, onFinish, onDone]);
 
   const prev = useCallback(() => setIdx((i) => Math.max(0, i - 1)), []);
 
@@ -362,15 +375,14 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
       <button type="button" className="story-nav-prev" aria-label="Previous slide" onClick={prev} disabled={isIntro}>
         <StoryArrow />
       </button>
-      {idx < total - 1 || onFinish ? (
-        <button type="button" className="story-nav-next" aria-label={idx === total - 1 ? "See sample card" : "Next slide"} onClick={next}>
-          <StoryArrow />
-        </button>
-      ) : (
-        <a href={cardUrl} className="story-nav-next" aria-label="See your squad card">
-          <StoryArrow />
-        </a>
-      )}
+      <button
+        type="button"
+        className="story-nav-next"
+        aria-label={idx < total - 1 ? "Next slide" : onFinish ? "See sample card" : "See your squad card"}
+        onClick={next}
+      >
+        <StoryArrow />
+      </button>
 
       <span className="story-hint" aria-hidden="true">
         {idx < total - 1 ? "tap or swipe →" : onFinish ? "see sample card →" : "tap for your squad card →"}

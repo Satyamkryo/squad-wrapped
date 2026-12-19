@@ -25,7 +25,15 @@ export function jinglePaused() {
   return !el || el.paused;
 }
 
+let releaseTimer: ReturnType<typeof setTimeout> | null = null;
+
+function cancelRelease() {
+  if (releaseTimer) clearTimeout(releaseTimer);
+  releaseTimer = null;
+}
+
 export function playJingle() {
+  cancelRelease();
   const el = element();
   if (!el || !enabled) return;
   el.volume = VOLUME;
@@ -33,7 +41,20 @@ export function playJingle() {
 }
 
 export function pauseJingle() {
+  cancelRelease();
   element()?.pause();
+}
+
+/**
+ * For unmounts: pause soon unless the next screen (story <-> card) picks the music up
+ * straight away, so moving between them never makes a gap in the loop.
+ */
+export function releaseJingle() {
+  cancelRelease();
+  releaseTimer = setTimeout(() => {
+    releaseTimer = null;
+    element()?.pause();
+  }, 150);
 }
 
 export function setJingleEnabled(on: boolean) {
