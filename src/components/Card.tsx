@@ -269,7 +269,7 @@ export default function Card({
                   Nebius Token Factory
                 </a>
                 <br />
-                Narrator voice, story jingle, poster art &amp; QR by{" "}
+                Narrator voice, story jingle, link-preview art &amp; QR by{" "}
                 <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
                   Shelled AI
                 </a>

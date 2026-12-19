@@ -336,7 +336,7 @@ export default function Landing() {
           ·
         </span>
         <span>
-          Voice, music, poster &amp; QR by{" "}
+          Voice, music, preview art &amp; QR by{" "}
           <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
             Shelled AI
           </a>
@@ -359,7 +359,7 @@ export default function Landing() {
           </li>
           <li>
             <strong>Keep the card.</strong> Download the image or share the link. Anyone with the link can see your squad’s wrap. The
-            narrator voice, story jingle and poster art are made with <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
+            narrator voice, story jingle, link-preview art and QR codes are made with <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
               Shelled AI
             </a>.
           </li>

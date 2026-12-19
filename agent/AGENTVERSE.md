@@ -37,5 +37,5 @@ wrap my squad called The Merge Conflicts: rahul, priya, meera
 
 - **Fetch.ai uAgents + Chat Protocol**: this agent, reachable from ASI:One
 - **Nebius Token Factory**: writes the award lines and squad summary
-- **Shelled AI**: narrator voice, story jingle, poster art and QR on the website
+- **Shelled AI**: narrator voice, story jingle, link-preview art and QR codes on the website
 - **Supabase + Next.js on Vercel**: the same `/wrap` backend the website uses
