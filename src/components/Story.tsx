@@ -279,7 +279,7 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
 
   return (
     <main
-      className={`story${isIntro ? " intro" : ""}`}
+      className={`story${isIntro ? " intro" : ""}${onFinish ? "" : " has-close"}`}
       onTouchStart={(e) => {
         touchX.current = e.touches[0]?.clientX ?? null;
         if (soundOn && jinglePaused()) playJingle();
@@ -295,6 +295,22 @@ export default function Story({ squad, onFinish }: { squad: SquadPayload; onFini
         else if (dx > 40) prev();
       }}
     >
+      {/* Real stories get their own close (the demo's lives on the landing dialog).
+          Client-side nav so the jingle carries on into the card, like finishing does. */}
+      {!onFinish && (
+        <a
+          href={cardUrl}
+          className="close story-close"
+          aria-label="Close story and see the squad card"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            router.push(cardUrl);
+          }}
+        >
+          ×
+        </a>
+      )}
       <button
         type="button"
         className="story-sound"
