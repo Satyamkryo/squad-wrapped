@@ -356,7 +356,8 @@ export default function Landing() {
             writes their line. Swipe or use the arrows to move through the story.
           </li>
           <li>
-            <strong>Keep the card.</strong> Download the image or share the link. Anyone with the link can see your squad’s wrap.
+            <strong>Keep the card.</strong> Download the image or share the link. Anyone with the link can see your squad’s wrap. The
+            narrator voice, story jingle and poster art are made with Shelled AI.
           </li>
         </ol>
         <p className="guide-note">
