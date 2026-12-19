@@ -353,11 +353,15 @@ export default function Landing() {
           </li>
           <li>
             <strong>Unwrap 2026.</strong> We use GitHub activity to give each person an award, and an open model on{" "}
-            <strong>Nebius Token Factory</strong> writes their line. Swipe or use the arrows to move through the story.
+            <a href={NEBIUS_URL} target="_blank" rel="noopener noreferrer">
+              Nebius Token Factory
+            </a> writes their line. Swipe or use the arrows to move through the story.
           </li>
           <li>
             <strong>Keep the card.</strong> Download the image or share the link. Anyone with the link can see your squad’s wrap. The
-            narrator voice, story jingle and poster art are made with <strong>Shelled AI</strong>.
+            narrator voice, story jingle and poster art are made with <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
+              Shelled AI
+            </a>.
           </li>
         </ol>
         <p className="guide-note">

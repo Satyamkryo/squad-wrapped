@@ -1397,3 +1397,14 @@
 .card-make a:hover {
   color: var(--lime);
 }
+
+/* Partner links inside the How it works steps */
+.guide li a {
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide li a:hover {
+  color: var(--cobalt);
+}
