@@ -316,7 +316,7 @@ export default function Landing() {
             </span>
             <span className="agent-link-text">
               <b>Prefer chat?</b>{" "}
-              <span className="agent-link-long">Wrap up to 4 friends with our agent on</span>
+              <span className="agent-link-long">Wrap a squad of 2–4 with our agent on</span>
               <span className="agent-link-short">Try our agent on</span> <b>ASI:One</b>
             </span>
             <span className="agent-link-arrow" aria-hidden="true">
@@ -352,20 +352,20 @@ export default function Landing() {
             <strong>Pick your people.</strong> Add 2–8 GitHub usernames, one at a time. Give your squad a name if you like.
           </li>
           <li>
-            <strong>Unwrap 2026.</strong> We use GitHub activity to give each person an award, and an open model on Nebius Token Factory
-            writes their line. Swipe or use the arrows to move through the story.
+            <strong>Unwrap 2026.</strong> We use GitHub activity to give each person an award, and an open model on{" "}
+            <strong>Nebius Token Factory</strong> writes their line. Swipe or use the arrows to move through the story.
           </li>
           <li>
             <strong>Keep the card.</strong> Download the image or share the link. Anyone with the link can see your squad’s wrap. The
-            narrator voice, story jingle and poster art are made with Shelled AI.
+            narrator voice, story jingle and poster art are made with <strong>Shelled AI</strong>.
           </li>
         </ol>
         <p className="guide-note">
           Prefer chat? Ask{" "}
           <a href={AGENT_URL} target="_blank" rel="noopener noreferrer">
             our agent on ASI:One
-          </a>{" "}
-          to wrap up to 4 friends.
+          </a>
+          . In chat it wraps squads of 2–4 to keep replies fast; the site takes up to 8.
         </p>
         <button
           className="wrap-button"
