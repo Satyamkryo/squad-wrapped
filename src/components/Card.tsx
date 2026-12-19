@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import PrintPicker from "./PrintPicker";
 import { ranked } from "@/lib/shareLayout";
 import { jingleEnabled, jinglePaused, playJingle, releaseJingle, setJingleEnabled } from "@/lib/jingle";
+import { NEBIUS_URL, SHELLED_URL } from "@/lib/links";
 import type { SquadPayload } from "@/lib/types";
 
 const STICKERS = ["#E2F21C", "#60DF96", "#FF9ED8", "#FF685E"];
@@ -263,8 +264,13 @@ export default function Card({
                 <span>Scan to open on your phone</span>
               </div>
               <p className="card-credit sw-up" style={{ animationDelay: "1.85s" }}>
+                AI lines by{" "}
+                <a href={NEBIUS_URL} target="_blank" rel="noopener noreferrer">
+                  Nebius Token Factory
+                </a>
+                <br />
                 Narrator voice, story jingle, poster art &amp; QR by{" "}
-                <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">
+                <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
                   Shelled AI
                 </a>
               </p>

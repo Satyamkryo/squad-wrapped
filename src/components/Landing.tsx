@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { checkUsername } from "@/lib/api";
+import { AGENT_URL, NEBIUS_URL, SHELLED_URL } from "@/lib/links";
 import { LogoMark, Burst, Zigzag } from "./Graphics";
 import Parade from "./Parade";
 import Card from "./Card";
@@ -306,12 +307,37 @@ export default function Landing() {
               )}
             </div>
           </div>
+          <a className="agent-link" href={AGENT_URL} target="_blank" rel="noopener noreferrer">
+            <span className="agent-link-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+                <path d="M4 5h16v11H9l-5 4z" />
+                <path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" strokeLinecap="round" strokeWidth="3" />
+              </svg>
+            </span>
+            <span className="agent-link-text">
+              <b>Prefer chat?</b>{" "}
+              <span className="agent-link-long">Wrap up to 4 friends with our agent on</span>
+              <span className="agent-link-short">Try our agent on</span> <b>ASI:One</b>
+            </span>
+            <span className="agent-link-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
         </form>
       </main>
       <footer>
         <span>
+          AI lines by{" "}
+          <a href={NEBIUS_URL} target="_blank" rel="noopener noreferrer">
+            Nebius Token Factory
+          </a>
+        </span>
+        <span className="foot-sep" aria-hidden="true">
+          ·
+        </span>
+        <span>
           Voice, music, poster &amp; QR by{" "}
-          <a href="https://shelled.ai" target="_blank" rel="noopener noreferrer">
+          <a href={SHELLED_URL} target="_blank" rel="noopener noreferrer">
             Shelled AI
           </a>
         </span>
@@ -326,13 +352,20 @@ export default function Landing() {
             <strong>Pick your people.</strong> Add 2–8 GitHub usernames, one at a time. Give your squad a name if you like.
           </li>
           <li>
-            <strong>Unwrap 2026.</strong> We use GitHub activity to give each person an award. Swipe or use the arrows to move through the
-            story.
+            <strong>Unwrap 2026.</strong> We use GitHub activity to give each person an award, and an open model on Nebius Token Factory
+            writes their line. Swipe or use the arrows to move through the story.
           </li>
           <li>
             <strong>Keep the card.</strong> Download the image or share the link. Anyone with the link can see your squad’s wrap.
           </li>
         </ol>
+        <p className="guide-note">
+          Prefer chat? Ask{" "}
+          <a href={AGENT_URL} target="_blank" rel="noopener noreferrer">
+            our agent on ASI:One
+          </a>{" "}
+          to wrap up to 4 friends.
+        </p>
         <button
           className="wrap-button"
           onClick={() => {
