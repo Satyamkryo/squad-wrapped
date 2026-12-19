@@ -9,6 +9,7 @@ import os
 import threading
 import time
 import unittest
+from unittest import mock
 from contextlib import redirect_stdout
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace
@@ -110,6 +111,21 @@ class ParseRequestTests(unittest.TestCase):
         )
         self.assertEqual(parsed["squad_name"], "The Merge Conflicts")
         self.assertEqual(parsed["usernames"], ["rahul", "priya", "satyamkryo", "meera"])
+        self.assertEqual(parsed["left_out"], ["extra1", "extra2"])
+
+    def test_left_out_names_are_mentioned_in_the_reply(self) -> None:
+        payload = {"squadName": "S", "totalContributions": 1, "members": [], "slug": "abc"}
+        text = squad_wrapped._format_reply(payload, "https://site.test", ["extra1"])
+        self.assertIn("@extra1", text)
+        self.assertIn("https://site.test", text)
+        self.assertNotIn("left out", squad_wrapped._format_reply(payload, "https://site.test", []))
+
+    def test_help_and_timeout_reply_kinds(self) -> None:
+        self.assertEqual(squad_wrapped.wrap_squad_sync("hi")["kind"], "help")
+        with mock.patch("urllib.request.urlopen", side_effect=TimeoutError()):
+            slow = squad_wrapped.wrap_squad_sync("wrap my squad: rahul, priya")
+        self.assertEqual(slow["kind"], "slow")
+        self.assertIn("same message again", slow["text"])
 
     def test_returns_none_when_not_enough_usernames(self) -> None:
         self.assertIsNone(squad_wrapped.parse_request("hello there"))
